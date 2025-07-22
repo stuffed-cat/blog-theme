@@ -7,6 +7,33 @@ html {
   scroll-behavior: smooth;
 }
 
+// Header Menu Blur Effects
+#header-menu {
+  // 增强背景模糊效果
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  
+  // 确保在滚动时保持模糊效果
+  &.menu-sticky {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+.menu-dropdown {
+  // 下拉菜单的模糊效果
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  // 增加轻微的边框以增强层次感
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  // 暗色主题下的边框
+  .dark & {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+
 *::-webkit-scrollbar-track-piece {
   background-color: #f8f8f8;
   -webkit-border-radius: 2em;
