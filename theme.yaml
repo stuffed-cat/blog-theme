@@ -7,19 +7,19 @@ metadata:
     # https://halo.run/store/apps/app-KgWqR
     "store.halo.run/app-id": "app-KgWqR"
 spec:
-  displayName: Earth
+  displayName: NEXT Cat Theme
   author:
     name: Halo
     website: https://www.halo.run
-  description: Default theme for Halo 2.0
+  description: This is hanxi-cat blog theme
   logo: https://www.halo.run/logo
   homepage: https://www.halo.run/store/apps/app-KgWqR
-  repo: https://github.com/halo-dev/next-cat-theme
-  issues: https://github.com/halo-dev/next-cat-theme/issues
+  repo: https://code-dev.online/root/next-cat-theme
+  issues: https://code-dev.online/root/next-cat-theme/-/issues
   settingName: "next-cat-theme-setting"
   configMapName: "next-cat-theme-configMap"
   version: 1.12.5
   requires: ">=2.20.0"
   license:
     - name: "GPL-3.0"
-      url: "https://github.com/halo-dev/next-cat-theme/blob/main/LICENSE"
+      url: "https://code-dev.online/root/next-cat-theme/blob/main/LICENSE"
