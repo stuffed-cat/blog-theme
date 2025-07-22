@@ -60,7 +60,7 @@ export default (deprecatedShareIds: { id: string }[], shareIds: string[]) => ({
       name: window.i18nResources["jsModule.share.wechat"],
       icon: "i-simple-icons-wechat",
       type: "url",
-      url: `/themes/theme-earth/assets/qrcode-share.html?url={url}`,
+      url: `/themes/next-cat-theme/assets/qrcode-share.html?url={url}`,
     },
     {
       id: "native",

@@ -1,5 +1,5 @@
 {
-  "name": "@halo-dev/theme-earth",
+  "name": "@halo-dev/next-cat-theme",
   "private": true,
   "version": "1.2.1",
   "description": "Default theme for Halo 2.0",
@@ -18,9 +18,9 @@
     "halo-theme",
     "halo-template"
   ],
-  "homepage": "https://github.com/halo-dev/theme-earth#readme",
+  "homepage": "https://github.com/halo-dev/next-cat-theme#readme",
   "bugs": {
-    "url": "https://github.com/halo-dev/theme-earth/issues"
+    "url": "https://github.com/halo-dev/next-cat-theme/issues"
   },
   "author": {
     "name": "Halo OSS Organization",
@@ -36,7 +36,7 @@
   ],
   "license": "GPL-3.0",
   "repository": {
-    "url": "https://github.com/halo-dev/theme-earth",
+    "url": "https://github.com/halo-dev/next-cat-theme",
     "type": "git"
   },
   "lint-staged": {
