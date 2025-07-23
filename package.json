@@ -50,6 +50,7 @@
     "@tailwindcss/typography": "^0.5.15",
     "@types/alpinejs": "^3.13.10",
     "@types/node": "18.11.9",
+    "@types/prismjs": "^1.26.5",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "autoprefixer": "^10.4.20",
@@ -71,6 +72,7 @@
   "dependencies": {
     "@halo-dev/api-client": "^2.20.0",
     "alpinejs": "^3.14.3",
+    "prismjs": "^1.30.0",
     "pupa": "^3.1.0",
     "tocbot": "^4.32.2"
   },

@@ -207,6 +207,21 @@ spec:
           id: show_share_button
           label: 显示分享按钮
           value: true
+        - $formkit: checkbox
+          name: enable_code_highlight
+          label: 启用代码高亮
+          value: true
+          help: "启用内置的代码高亮功能，支持25+种编程语言"
+        - $formkit: checkbox
+          name: enable_code_line_numbers
+          label: 显示代码行号
+          value: true
+          help: "为代码块显示行号"
+        - $formkit: checkbox
+          name: enable_code_copy_button
+          label: 显示复制按钮
+          value: true
+          help: "为代码块添加一键复制功能"
         - $formkit: select
           if: $get(show_share_button).value
           name: share_item_ids

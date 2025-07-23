@@ -1,6 +1,7 @@
 // 使用现代的 @use 语法替代 @import
 @use 'theme-enhancements';
 @use 'animations';
+@use 'code-highlight';
 
 body {
   overflow: overlay;

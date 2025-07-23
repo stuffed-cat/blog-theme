@@ -7,6 +7,7 @@ import colorSchemeSwitcher from "./alpine-data/color-scheme-switcher";
 import upvote from "./alpine-data/upvote";
 import share from "./alpine-data/share";
 import uiPermission from "./alpine-data/ui-permission";
+import { codeHighlighter } from "./alpine-data/code-highlighter";
 
 // 全局变量声明
 window.Alpine = Alpine;
@@ -20,6 +21,8 @@ Alpine.data("upvote", upvote);
 Alpine.data("share", share);
 // @ts-ignore
 Alpine.data("uiPermission", uiPermission);
+// @ts-ignore
+Alpine.data("codeHighlighter", codeHighlighter);
 
 // 延迟启动Alpine.js确保所有准备工作完成
 setTimeout(() => {
@@ -57,6 +60,11 @@ export function generateToc() {
     scrollSmooth: false,
     tocScrollOffset: 50,
   });
+
+  // 初始化代码高亮
+  setTimeout(() => {
+    codeHighlighter.autoDetectAndHighlight();
+  }, 100);
 }
 
 type ColorSchemeType = "system" | "dark" | "light";
