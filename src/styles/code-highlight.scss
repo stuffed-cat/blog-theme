@@ -1,4 +1,53 @@
 // 自定义Prism.js主题 - 现代深色风格
+
+// 基础代码块样式（适用于所有pre code）- 使用更高优先级覆盖其他样式
+.markdown-body pre,
+.tailwind-typography pre,
+pre {
+  position: relative;
+  margin: 1.5em 0 !important;
+  padding: 1.5rem !important;
+  border-radius: 12px !important;
+  overflow-x: auto;
+  background: linear-gradient(135deg, #1e293b, #334155) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #e2e8f0 !important;
+
+  code {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+  }
+}
+
+// 内联代码保持原样（不被上面的规则影响）
+:not(pre) > code {
+  // 这里保持空白，让其他样式文件处理内联代码
+  // 这个规则存在是为了确保选择器优先级正确
+  font-family: inherit;
+}
+
+// 浅色模式覆盖
+.light .markdown-body pre,
+.light .tailwind-typography pre,
+body:not(.dark) .markdown-body pre,
+body:not(.dark) .tailwind-typography pre,
+body:not(.dark) pre {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1) !important;
+  color: #1e293b !important;
+}
+
+// 增强的代码工具栏样式
 .code-toolbar {
   position: relative;
   margin: 1.5em 0;

@@ -21,8 +21,6 @@ Alpine.data("upvote", upvote);
 Alpine.data("share", share);
 // @ts-ignore
 Alpine.data("uiPermission", uiPermission);
-// @ts-ignore
-Alpine.data("codeHighlighter", codeHighlighter);
 
 // 延迟启动Alpine.js确保所有准备工作完成
 setTimeout(() => {

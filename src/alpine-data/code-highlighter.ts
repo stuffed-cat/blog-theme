@@ -38,6 +38,14 @@ export class CodeHighlighter {
 
   constructor() {
     this.init();
+    // 确保在DOM加载完成后也初始化
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => this.autoDetectAndHighlight(), 100);
+      });
+    } else {
+      setTimeout(() => this.autoDetectAndHighlight(), 100);
+    }
   }
 
   private init() {
@@ -189,10 +197,10 @@ export class CodeHighlighter {
       return;
     }
 
-    // 自动检测并高亮代码块
-    document.querySelectorAll("pre code").forEach((code) => {
-      const pre = code.parentElement as HTMLElement;
-      if (!pre) return;
+    // 处理所有的pre code组合，无论是否有语言类
+    document.querySelectorAll("pre").forEach((pre) => {
+      const code = pre.querySelector("code");
+      if (!code) return;
 
       // 如果没有语言类，尝试自动检测
       if (!pre.className.includes("language-")) {
@@ -202,6 +210,12 @@ export class CodeHighlighter {
         code.className += ` language-${detectedLanguage}`;
       }
 
+      // 高亮代码
+      this.highlightElement(code);
+    });
+
+    // 也处理已经有语言类的代码块
+    document.querySelectorAll('pre[class*="language-"] code').forEach((code) => {
       this.highlightElement(code);
     });
   }

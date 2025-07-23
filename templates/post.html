@@ -29,6 +29,12 @@
   <th:block th:fragment="footer">
     <script>
       main.generateToc();
+      // 确保代码高亮正常工作
+      if (window.codeHighlighter) {
+        setTimeout(() => {
+          window.codeHighlighter.autoDetectAndHighlight();
+        }, 200);
+      }
     </script>
   </th:block>
   <th:block th:fragment="sidebar_prepend">
