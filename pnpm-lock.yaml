@@ -13,9 +13,6 @@ importers:
       alpinejs:
         specifier: ^3.14.3
         version: 3.14.3
-      prismjs:
-        specifier: ^1.30.0
-        version: 1.30.0
       pupa:
         specifier: ^3.1.0
         version: 3.1.0
@@ -38,9 +35,6 @@ importers:
       "@types/node":
         specifier: 18.11.9
         version: 18.11.9
-      "@types/prismjs":
-        specifier: ^1.26.5
-        version: 1.26.5
       "@typescript-eslint/eslint-plugin":
         specifier: ^5.62.0
         version: 5.62.0(@typescript-eslint/parser@5.62.0(eslint@8.57.1)(typescript@5.6.3))(eslint@8.57.1)(typescript@5.6.3)
@@ -754,10 +748,6 @@ packages:
   "@types/node@18.11.9":
     resolution:
       { integrity: sha512-CRpX21/kGdzjOpFsZSkcrXMGIBWMGNIHXXBVFSH+ggkftxg+XYP20TESbh+zFvFj3EQOl5byk0HTRn1IL6hbqg== }
-
-  "@types/prismjs@1.26.5":
-    resolution:
-      { integrity: sha512-AUZTa7hQ2KY5L7AmtSiqxlhWxb4ina0yd8hNbl4TWuqnv/pFP0nDMb3YrfSBf4hJVGLh2YEIBfKaBW/9UEl6IQ== }
 
   "@types/semver@7.3.13":
     resolution:
@@ -2904,11 +2894,6 @@ packages:
     engines: { node: ">=14" }
     hasBin: true
 
-  prismjs@1.30.0:
-    resolution:
-      { integrity: sha512-DEvV2ZF2r2/63V+tK8hQvrR2ZGn10srHbXviTlcv7Kpzw8jWiNTqbVgjO3IY8RxrrOUF8VPMQQFysYYYv0YZxw== }
-    engines: { node: ">=6" }
-
   promise.allsettled@1.0.6:
     resolution:
       { integrity: sha512-22wJUOD3zswWFqgwjNHa1965LvqTX87WPu/lreY2KSd7SVcERfuZ4GfUaOnJNnvtoIv2yXT/W00YIGMetXtFXg== }
@@ -4188,8 +4173,6 @@ snapshots:
   "@types/json-schema@7.0.11": {}
 
   "@types/node@18.11.9": {}
-
-  "@types/prismjs@1.26.5": {}
 
   "@types/semver@7.3.13": {}
 
@@ -5947,8 +5930,6 @@ snapshots:
       prettier: 3.3.3
 
   prettier@3.3.3: {}
-
-  prismjs@1.30.0: {}
 
   promise.allsettled@1.0.6:
     dependencies:

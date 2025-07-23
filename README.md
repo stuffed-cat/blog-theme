@@ -29,25 +29,18 @@ Earth 主题支持以下 Halo 插件：
 - highlight.js 代码高亮：<https://halo.run/store/apps/app-sqpgf>（可选，主题已内置代码高亮功能）
 - lightgallery.js 灯箱：<https://halo.run/store/apps/app-OoggD>
 
-## 代码高亮功能
+## 代码块美化功能
 
-本主题内置了基于 Prism.js 的代码高亮功能，支持以下特性：
-
-### 支持的编程语言
-- JavaScript / TypeScript
-- HTML / CSS / SCSS
-- Java / Python / PHP / Go / Rust / C/C++
-- SQL / JSON / YAML / Markdown
-- Bash / PowerShell / Docker / Nginx
-- 以及更多语言...
+本主题内置了代码块美化功能，提供美观的代码展示效果：
 
 ### 功能特性
-- ✨ **语法高亮**：25+ 种编程语言的语法高亮支持
 - 📝 **行号显示**：自动为多行代码添加行号
 - 📋 **一键复制**：点击复制按钮快速复制代码
 - 🏷️ **语言标签**：显示代码块的编程语言类型
 - 🌓 **深色/浅色模式**：完美适配主题的深色和浅色模式
 - 📱 **响应式设计**：在移动设备上也有良好的显示效果
+- 🎨 **美观样式**：现代化的代码块背景和边框设计
+- 📏 **自定义滚动条**：优化的横向滚动体验
 - 🔍 **智能检测**：自动检测代码语言类型
 
 ### 使用方法

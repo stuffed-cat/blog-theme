@@ -7,7 +7,7 @@ import colorSchemeSwitcher from "./alpine-data/color-scheme-switcher";
 import upvote from "./alpine-data/upvote";
 import share from "./alpine-data/share";
 import uiPermission from "./alpine-data/ui-permission";
-import { codeHighlighter, CodeHighlighter } from "./alpine-data/code-highlighter";
+import { codeBlockEnhancer } from "./alpine-data/code-block-enhancer";
 
 // 全局变量声明
 window.Alpine = Alpine;
@@ -16,8 +16,6 @@ window.Alpine = Alpine;
 declare global {
   interface Window {
     Alpine: typeof Alpine;
-    codeHighlighter: CodeHighlighter;
-    initCodeHighlight: () => void;
   }
 }
 
@@ -68,10 +66,10 @@ export function generateToc() {
     tocScrollOffset: 50,
   });
 
-  // 初始化代码高亮 - 延迟更长时间确保所有内容都已加载
+  // 初始化代码块增强器 - 延迟确保所有内容都已加载
   setTimeout(() => {
-    if (window.codeHighlighter) {
-      codeHighlighter.autoDetectAndHighlight();
+    if (window.codeBlockEnhancer) {
+      codeBlockEnhancer.autoEnhanceCodeBlocks();
     }
   }, 300);
 }
@@ -140,17 +138,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 确保代码高亮在DOM完全加载后初始化
+  // 确保代码块样式在DOM完全加载后应用
   setTimeout(() => {
-    if (window.codeHighlighter) {
-      window.codeHighlighter.autoDetectAndHighlight();
+    if (window.codeBlockEnhancer) {
+      window.codeBlockEnhancer.autoEnhanceCodeBlocks();
     }
   }, 500);
 });
 
 // 添加全局函数供模板调用
-window.initCodeHighlight = function () {
-  if (window.codeHighlighter) {
-    window.codeHighlighter.autoDetectAndHighlight();
+window.initCodeBlockEnhancer = function () {
+  if (window.codeBlockEnhancer) {
+    window.codeBlockEnhancer.autoEnhanceCodeBlocks();
   }
 };

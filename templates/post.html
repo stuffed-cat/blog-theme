@@ -31,27 +31,27 @@
       // 生成目录
       main.generateToc();
 
-      // 确保代码高亮正常工作 - 使用多种方式确保可靠性
-      function initializeCodeHighlight() {
-        if (window.codeHighlighter) {
-          console.log("Initializing code highlighter...");
-          window.codeHighlighter.autoDetectAndHighlight();
-        } else if (window.initCodeHighlight) {
-          console.log("Using backup code highlight initialization...");
-          window.initCodeHighlight();
+      // 确保代码块增强功能正常工作
+      function initializeCodeBlockEnhancer() {
+        if (window.codeBlockEnhancer) {
+          console.log("Initializing code block enhancer...");
+          window.codeBlockEnhancer.autoEnhanceCodeBlocks();
+        } else if (window.initCodeBlockEnhancer) {
+          console.log("Using backup code block enhancer initialization...");
+          window.initCodeBlockEnhancer();
         } else {
-          console.warn("Code highlighter not available");
+          console.warn("Code block enhancer not available");
         }
       }
 
       // 立即尝试初始化
-      initializeCodeHighlight();
+      initializeCodeBlockEnhancer();
 
       // 如果第一次失败，再次尝试
-      setTimeout(initializeCodeHighlight, 300);
+      setTimeout(initializeCodeBlockEnhancer, 300);
 
       // 最后一次尝试（确保万无一失）
-      setTimeout(initializeCodeHighlight, 800);
+      setTimeout(initializeCodeBlockEnhancer, 800);
     </script>
   </th:block>
   <th:block th:fragment="sidebar_prepend">
