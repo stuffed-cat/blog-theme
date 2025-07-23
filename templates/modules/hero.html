@@ -2,7 +2,7 @@
   <div
     th:if="${theme.config.layout.header_widget != 'none'} and ${isHome}"
     class="hero-section relative overflow-hidden bg-cover bg-center bg-no-repeat"
-    style="z-index: 1;"
+    style="z-index: 1"
     th:styleappend="${theme.config.layout.header_background_type == 'image' ? 'background-image: url(' + theme.config.layout.header_background_image + ');' : 'background: ' + theme.config.layout.header_background + ';'}"
     th:classappend="${theme.config.layout.header_widget == 'site_title' ? 'h-screen' : ''}"
   >
@@ -61,7 +61,6 @@
             <p
               class="mx-auto max-w-2xl animate-slide-up text-lg font-light text-white/90 md:text-xl"
               th:style="|color:${theme.config.layout.title_color}|"
-              th:text="${site.subtitle}"
               style="animation-delay: 0.3s"
             ></p>
           </div>
