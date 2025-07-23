@@ -195,6 +195,51 @@ html {
       background-clip: text;
     }
   }
+  
+  // 增强 blockquote 引用样式
+  blockquote {
+    margin: 1.6em 0 !important;
+    padding: 1rem 1.5rem !important;
+    border-left: 4px solid #3b82f6 !important;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05)) !important;
+    border-radius: 0 8px 8px 0;
+    color: #475569 !important;
+    font-style: italic;
+    position: relative;
+    
+    &::before {
+      content: '"';
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      font-size: 3rem;
+      color: #3b82f6;
+      opacity: 0.3;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    
+    p {
+      margin: 0 !important;
+      font-size: 1.1em;
+      line-height: 1.6;
+      color: inherit !important;
+    }
+    
+    .dark & {
+      border-left-color: #60a5fa !important;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(168, 85, 247, 0.1)) !important;
+      color: #cbd5e1 !important;
+      
+      &::before {
+        color: #60a5fa;
+      }
+      
+      p {
+        color: inherit !important;
+      }
+    }
+  }
 
   pre {
     padding: 0 !important;
@@ -257,6 +302,46 @@ html {
         height: 60%;
         background: linear-gradient(135deg, #3b82f6, #8b5cf6);
         border-radius: 2px;
+      }
+    }
+  }
+  
+  // 添加 blockquote 引用样式 - 直接在 tailwind-typography 级别生效
+  blockquote {
+    margin: 1.6em 0;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid #3b82f6;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+    border-radius: 0 8px 8px 0;
+    color: #475569;
+    font-style: italic;
+    position: relative;
+    
+    &::before {
+      content: '"';
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      font-size: 3rem;
+      color: #3b82f6;
+      opacity: 0.3;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    
+    p {
+      margin: 0;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+    
+    .dark & {
+      border-left-color: #60a5fa;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.1), rgba(168, 85, 247, 0.1));
+      color: #cbd5e1;
+      
+      &::before {
+        color: #60a5fa;
       }
     }
   }
