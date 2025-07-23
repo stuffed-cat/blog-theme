@@ -24,6 +24,10 @@ export class CodeBlockEnhancer {
   private enhanceCodeBlock(pre: HTMLElement) {
     if (!pre) return;
 
+    // 防止重复增强
+    if (pre.classList.contains("enhanced")) return;
+    pre.classList.add("enhanced");
+
     // 检查主题配置
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const config = (window as any).themeConfig?.post || {};
@@ -109,8 +113,13 @@ export class CodeBlockEnhancer {
     const code = pre.querySelector("code");
     if (!code) return;
 
-    const lines = code.textContent?.split("\n") || [];
-    if (lines.length <= 1) return;
+    const text = code.textContent || "";
+    const lines = text.split("\n");
+
+    // 如果最后一行是空行，不计算在内（通常由换行符产生）
+    const lineCount = lines[lines.length - 1] === "" ? lines.length - 1 : lines.length;
+
+    if (lineCount <= 1) return;
 
     // 添加行号容器
     const lineNumbersContainer = document.createElement("span");
@@ -118,7 +127,7 @@ export class CodeBlockEnhancer {
     lineNumbersContainer.setAttribute("aria-hidden", "true");
 
     // 生成行号
-    for (let i = 0; i < lines.length; i++) {
+    for (let i = 0; i < lineCount; i++) {
       const lineNumber = document.createElement("span");
       lineNumbersContainer.appendChild(lineNumber);
     }
@@ -145,7 +154,7 @@ export class CodeBlockEnhancer {
 
   private performEnhancement() {
     // 处理所有的pre元素
-    document.querySelectorAll("pre").forEach((pre) => {
+    document.querySelectorAll("pre:not(.enhanced)").forEach((pre) => {
       this.enhanceCodeBlock(pre as HTMLElement);
     });
   }

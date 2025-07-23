@@ -23,6 +23,11 @@ pre {
   font-size: 14px !important;
   line-height: 1.6 !important;
   color: #e2e8f0 !important;
+  
+  /* 确保在文章内容中正确显示 */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 
   code {
     background: transparent !important;
@@ -34,6 +39,8 @@ pre {
     font-size: inherit !important;
     white-space: pre !important;
     display: block !important;
+    word-break: normal;
+    word-wrap: normal;
   }
 }
 
@@ -85,6 +92,12 @@ body:not(.dark) :not(pre) > code {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   z-index: 10;
+  /* 确保不会被其他元素覆盖 */
+  pointer-events: none;
+  max-width: calc(100% - 120px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .light .code-language,
@@ -105,10 +118,14 @@ body:not(.dark) .code-language {
   cursor: pointer;
   opacity: 0.7;
   transition: all 0.2s ease;
-  z-index: 10;
+  z-index: 11;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  /* 确保按钮总是可见和可点击 */
+  pointer-events: auto;
 
   &:hover {
     opacity: 1;
@@ -123,6 +140,7 @@ body:not(.dark) .code-language {
   svg {
     width: 16px;
     height: 16px;
+    flex-shrink: 0;
   }
 }
 
@@ -144,16 +162,20 @@ body:not(.dark) .copy-button {
   .line-numbers-rows {
     position: absolute;
     pointer-events: none;
-    top: 0;
-    left: -3.8em;
+    top: 1.5rem; /* 与代码块padding保持一致 */
+    left: 0;
     width: 3em;
     letter-spacing: -1px;
     border-right: 1px solid rgba(148, 163, 184, 0.3);
+    padding-right: 0.5rem;
+    /* 确保行号与代码行高度一致 */
+    line-height: 1.6;
 
     > span {
       pointer-events: none;
       display: block;
       counter-increment: linenumber;
+      height: 1.6em; /* 确保每行高度一致 */
 
       &:before {
         content: counter(linenumber);
@@ -163,8 +185,15 @@ body:not(.dark) .copy-button {
         text-align: right;
         font-size: 12px;
         line-height: 1.6;
+        min-height: 1.6em;
       }
     }
+  }
+  
+  /* 确保代码内容正确缩进 */
+  code {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
   }
 }
 
@@ -238,19 +267,23 @@ pre *::-moz-selection {
     right: 40px;
     padding: 1px 6px;
     font-size: 11px;
+    max-width: calc(100% - 80px);
   }
 
   .copy-button {
     top: 4px;
     right: 4px;
     padding: 6px;
+    min-width: 28px;
+    min-height: 28px;
   }
 
   .line-numbers {
     padding-left: 3em !important;
 
     .line-numbers-rows {
-      left: -3em;
+      left: 0;
+      top: 1rem; /* 与移动端padding保持一致 */
       width: 2.5em;
 
       > span:before {
@@ -258,14 +291,35 @@ pre *::-moz-selection {
       }
     }
   }
+  
+  /* 移动端代码块容器 */
+  #content .code-toolbar {
+    margin: 1rem 0;
+  }
 }
 
 /* 确保代码块在各种容器中都有正确的样式 */
 .post-content pre,
 .page-content pre,
 .comment-content pre,
-.widget pre {
+.widget pre,
+#content pre {
   margin: 1.5em 0;
+  /* 确保在文章内容中不会溢出 */
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* 文章内容中的代码块特殊处理 */
+#content {
+  .code-toolbar {
+    position: relative;
+    margin: 1.5em 0;
+    
+    pre {
+      margin: 0 !important;
+    }
+  }
 }
 
 /* 代码块焦点状态 */

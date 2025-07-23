@@ -66,12 +66,12 @@ export function generateToc() {
     tocScrollOffset: 50,
   });
 
-  // 初始化代码块增强器 - 延迟确保所有内容都已加载
+  // 初始化代码块增强器 - 只在生成目录时调用一次
   setTimeout(() => {
     if (window.codeBlockEnhancer) {
       codeBlockEnhancer.autoEnhanceCodeBlocks();
     }
-  }, 300);
+  }, 100);
 }
 
 type ColorSchemeType = "system" | "dark" | "light";
@@ -137,13 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollToTopButton.style.opacity = "0";
     }
   }
-
-  // 确保代码块样式在DOM完全加载后应用
-  setTimeout(() => {
-    if (window.codeBlockEnhancer) {
-      window.codeBlockEnhancer.autoEnhanceCodeBlocks();
-    }
-  }, 500);
 });
 
 // 添加全局函数供模板调用
