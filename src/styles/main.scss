@@ -337,3 +337,93 @@ select {
   &:nth-child(5) { animation-delay: 0.5s; }
   &:nth-child(6) { animation-delay: 0.6s; }
 }
+
+// Header层级管理增强 - 彻底解决层级问题
+#header-menu {
+  // 确保header始终在最高层级，突破任何层叠上下文
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2147483647 !important; // 使用最大安全整数值
+  // 使用transform强制创建新的层叠上下文
+  transform: translateZ(0) !important;
+  // 确保不被任何filter或backdrop-filter影响
+  isolation: isolate !important;
+  
+  // 所有下拉菜单也使用超高层级
+  .menu-dropdown {
+    z-index: 2147483646 !important;
+    // 同样使用transform确保层级
+    transform: translateZ(0) !important;
+    isolation: isolate !important;
+  }
+  
+  // 移动端菜单背景遮罩
+  .mobile-menu-backdrop {
+    z-index: 2147483645 !important;
+    transform: translateZ(0) !important;
+    isolation: isolate !important;
+  }
+  
+  // 移动端菜单内容
+  .mobile-menu-content {
+    z-index: 2147483645 !important;
+    transform: translateZ(0) !important;
+    isolation: isolate !important;
+  }
+}
+
+// 确保模态框不会覆盖header
+.modal-backdrop {
+  z-index: 50 !important;
+}
+
+.modal-content {
+  z-index: 50 !important;
+}
+
+// 解决hero组件的relative定位对header层级的影响
+.hero-section {
+  // 明确设置hero的层级，确保不影响header
+  position: relative !important;
+  z-index: 1 !important;
+  
+  // 确保hero内部的relative元素也不会影响header
+  > div.relative {
+    z-index: 1 !important;
+  }
+  
+  // 内部所有定位元素都使用较低层级
+  .relative {
+    z-index: auto !important;
+  }
+  
+  // 确保hero内部的绝对定位元素不会覆盖header
+  .absolute {
+    z-index: auto !important;
+  }
+}
+
+// 全局层级控制 - 确保没有元素能够覆盖header
+* {
+  // 限制所有元素的最大z-index，除了header
+  &:not(#header-menu):not(#header-menu *) {
+    z-index: auto !important;
+  }
+}
+
+// 特殊元素的层级控制
+.modal,
+.dropdown,
+.tooltip,
+.popover {
+  z-index: 1000 !important; // 远低于header
+}
+
+// 确保所有定位元素都不会影响header
+.relative,
+.absolute,
+.fixed {
+  &:not(#header-menu):not(#header-menu *) {
+    z-index: auto !important;
+  }
+}

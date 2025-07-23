@@ -1,7 +1,8 @@
 <section th:fragment="hero(isHome, cover, title)">
   <div
     th:if="${theme.config.layout.header_widget != 'none'} and ${isHome}"
-    class="relative overflow-hidden bg-cover bg-center bg-no-repeat"
+    class="hero-section relative overflow-hidden bg-cover bg-center bg-no-repeat"
+    style="z-index: 1"
     th:styleappend="${theme.config.layout.header_background_type == 'image' ? 'background-image: url(' + theme.config.layout.header_background_image + ');' : 'background: ' + theme.config.layout.header_background + ';'}"
     th:classappend="${theme.config.layout.header_widget == 'site_title' ? 'h-screen' : ''}"
   >
@@ -87,7 +88,7 @@
   </div>
 
   <th:block th:if="${theme.config.layout.content_header} and ${not #strings.isEmpty(cover)}">
-    <div class="relative overflow-hidden">
+    <div class="hero-section relative overflow-hidden" style="z-index: 1">
       <div
         class="relative h-96 bg-cover bg-center bg-no-repeat md:h-[32rem]"
         th:style="|background-image: url('${cover}')|"
