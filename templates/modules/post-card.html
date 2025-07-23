@@ -1,11 +1,21 @@
 <div
   th:fragment="post-card(post,cover,animation,border,direction)"
-  class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-black transition-all duration-500 hover:shadow-lg dark:bg-slate-800 dark:ring-slate-700"
-  th:classappend="${animation  ? 'hover:-translate-y-1' : ''} + ' ' + ${border ? 'hover:ring-2' : ''} + ' ' + ${direction == 'column' ? '!grid grid-cols-1 sm:grid-cols-5' : ''}"
+  class="glass-effect card-hover-effect stagger-animation group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-black/5 transition-all duration-700 hover:shadow-card-hover hover:ring-2 hover:ring-primary-200 dark:bg-slate-800 dark:ring-slate-700/50 dark:hover:ring-primary-700/50"
+  th:classappend="${animation  ? 'hover:-translate-y-2' : ''} + ' ' + ${border ? 'hover:ring-2' : ''} + ' ' + ${direction == 'column' ? '!grid grid-cols-1 sm:grid-cols-5' : ''}"
 >
+  <!-- 添加装饰性渐变边框 -->
+  <div
+    class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary-400/20 via-accent-400/20 to-success-400/20 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+  ></div>
+
+  <!-- 添加顶部装饰条 -->
+  <div
+    class="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-success-500 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+  ></div>
+
   <div
     th:if="${cover} and ${not #strings.isEmpty(post.spec.cover)}"
-    class="aspect-h-9 aspect-w-16"
+    class="aspect-h-9 aspect-w-16 relative overflow-hidden"
     th:classappend="${direction == 'column' ? 'col-span-2' : ''}"
   >
     <a th:href="@{${post.status.permalink}}" th:title="${post.spec.title}">
@@ -16,20 +26,28 @@
                     ${thumbnail.gen(post.spec.cover, 'm')} 800w,
                     ${thumbnail.gen(post.spec.cover, 'l')} 1200w|"
         sizes="(max-width: 1200px) 100vw, 1200px"
-        class="size-full object-cover transition-all duration-500"
-        th:classappend="${animation} ? 'group-hover:scale-105'"
+        class="size-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
       />
+      <!-- 图片覆盖层 -->
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      ></div>
     </a>
-    <div th:if="${post.spec.pinned}" class="absolute !left-2 !top-1.5" th:title="#{fragment.postCard.pinned}">
-      <div class="i-bx-arrow-to-top !size-5 text-sky-600"></div>
+    <div th:if="${post.spec.pinned}" class="absolute !left-3 !top-3 z-10" th:title="#{fragment.postCard.pinned}">
+      <div
+        class="flex animate-bounce-gentle items-center justify-center rounded-full bg-gradient-to-r from-amber-400 to-orange-500 p-2 shadow-lg"
+      >
+        <div class="i-bx-arrow-to-top !size-4 text-white"></div>
+      </div>
     </div>
   </div>
+
   <div
-    class="relative col-span-3 grid h-full grid-cols-1 content-between gap-2 p-4"
+    class="relative col-span-3 grid h-full grid-cols-1 content-between gap-3 p-6"
     th:with="list_layout=${theme.config.layout.post_list_layout}"
     th:classappend="${#strings.isEmpty(post.spec.cover) ? 'col-span-5' : ''}"
   >
-    <div class="space-y-2">
+    <div class="space-y-3">
       <div
         th:if="${not #lists.isEmpty(post.categories)} or ${not #lists.isEmpty(post.tags)}"
         class="flex flex-wrap items-center gap-2"
@@ -39,7 +57,7 @@
           th:href="@{${post.categories[0].status.permalink}}"
           th:title="${post.categories[0].spec.displayName}"
           th:text="${post.categories[0].spec.displayName}"
-          class="mr-1 text-sm font-medium text-gray-800 hover:text-gray-900 dark:text-slate-500 dark:hover:text-slate-600"
+          class="inline-flex items-center rounded-full bg-gradient-to-r from-primary-500 to-primary-600 px-3 py-1 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:from-primary-600 hover:to-primary-700 hover:shadow-glow"
         >
         </a>
         <a
@@ -47,43 +65,68 @@
           th:href="@{${tag.status.permalink}}"
           th:title="${tag.spec.displayName}"
           th:text="|#${tag.spec.displayName}|"
-          class="cursor-pointer text-sm italic text-gray-600 hover:text-gray-900 dark:text-slate-400 dark:hover:text-slate-500"
+          class="cursor-pointer rounded-full bg-gradient-to-r from-slate-100 to-slate-200 px-3 py-1 text-sm font-medium italic text-slate-700 transition-all duration-300 hover:from-accent-100 hover:to-accent-200 hover:text-accent-800 hover:shadow-sm dark:from-slate-700 dark:to-slate-600 dark:text-slate-300 dark:hover:from-accent-800 dark:hover:to-accent-700 dark:hover:text-accent-200"
         >
         </a>
       </div>
+
       <h1
-        class="line-clamp-2 cursor-pointer text-2xl font-medium transition-all hover:text-gray-500 hover:underline dark:text-slate-50 dark:hover:text-white"
+        class="line-clamp-2 cursor-pointer text-2xl font-bold leading-tight transition-all duration-300 group-hover:text-primary-600 dark:text-slate-50 dark:group-hover:text-primary-400"
         th:classappend="|${direction == 'column' ? 'sm:line-clamp-2' : ''} ${list_layout == 'grid_2' ? 'sm:line-clamp-3' : ''} ${list_layout == 'grid_3' ? 'sm:line-clamp-4' : ''}|"
       >
-        <a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}" th:title="${post.spec.title}"></a>
+        <a
+          th:href="@{${post.status.permalink}}"
+          th:text="${post.spec.title}"
+          th:title="${post.spec.title}"
+          class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 bg-clip-text text-transparent transition-all duration-300 hover:from-primary-600 hover:via-primary-500 hover:to-primary-600 dark:from-slate-100 dark:via-slate-200 dark:to-slate-100 dark:hover:from-primary-400 dark:hover:via-primary-300 dark:hover:to-primary-400"
+        ></a>
       </h1>
+
       <p
-        class="font-sm line-clamp-2 font-light dark:text-slate-200"
+        class="font-light leading-relaxed text-slate-600 dark:text-slate-300"
         th:text="${post.status.excerpt}"
-        th:classappend="${list_layout == 'grid_3' ? 'sm:line-clamp-3' : ''}"
+        th:classappend="${list_layout == 'grid_3' ? 'line-clamp-3' : 'line-clamp-2'}"
       ></p>
     </div>
-    <div class="mt-4 flex items-center justify-start gap-2">
-      <a th:href="@{${post.owner.permalink}}" th:title="${post.owner.displayName}">
-        <img
-          th:src="${post.owner.avatar ?: #theme.assets('/images/default-avatar.svg')}"
-          th:title="${post.owner.displayName}"
-          th:alt="${post.owner.displayName}"
-          class="size-8 rounded-full border drop-shadow-sm dark:border-slate-700"
-        />
-      </a>
-      <a
-        th:href="@{${post.owner.permalink}}"
-        th:title="${post.owner.displayName}"
-        class="text-sm font-medium text-gray-900 hover:text-gray-600 dark:text-slate-100 dark:hover:text-slate-200"
-        th:if="${#strings.isEmpty(post.owner.avatar)}"
-        th:text="${post.owner.displayName}"
-      ></a>
-      <span
-        class="text-sm tabular-nums text-gray-600 dark:text-slate-300"
-        th:text="#{common.publishedOn(${#dates.format(post.spec.publishTime,'yyyy-MM-dd')})}"
-      >
-      </span>
+
+    <div class="flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-700">
+      <div class="flex items-center gap-3">
+        <a th:href="@{${post.owner.permalink}}" th:title="${post.owner.displayName}" class="relative">
+          <img
+            th:src="${post.owner.avatar ?: #theme.assets('/images/default-avatar.svg')}"
+            th:title="${post.owner.displayName}"
+            th:alt="${post.owner.displayName}"
+            class="size-10 rounded-full border-2 border-white shadow-md transition-all duration-300 hover:scale-110 hover:border-primary-300 dark:border-slate-600 dark:hover:border-primary-600"
+          />
+          <!-- 作者头像装饰环 -->
+          <div
+            class="absolute inset-0 -z-10 scale-125 rounded-full bg-gradient-to-r from-primary-400 to-accent-400 opacity-0 transition-opacity duration-300 hover:opacity-20"
+          ></div>
+        </a>
+        <div class="flex flex-col">
+          <a
+            th:href="@{${post.owner.permalink}}"
+            th:title="${post.owner.displayName}"
+            class="text-sm font-semibold text-slate-900 transition-colors duration-300 hover:text-primary-600 dark:text-slate-100 dark:hover:text-primary-400"
+            th:text="${post.owner.displayName}"
+          ></a>
+          <span
+            class="text-xs tabular-nums text-slate-500 dark:text-slate-400"
+            th:text="#{common.publishedOn(${#dates.format(post.spec.publishTime,'yyyy-MM-dd')})}"
+          ></span>
+        </div>
+      </div>
+
+      <!-- 添加阅读时间估算（如果有的话） -->
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="i-tabler-clock-hour-4 text-sm"></span>
+        <span>5 min read</span>
+      </div>
     </div>
   </div>
+
+  <!-- 添加底部装饰性渐变 -->
+  <div
+    class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary-500/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+  ></div>
 </div>

@@ -21,15 +21,42 @@
         "jsModule.upvote.networkError": `[(#{jsModule.upvote.networkError})]`,
       };
     </script>
-    <script th:src="@{/assets/dist/main.iife.js?v={version}(version=${theme.spec.version})}"></script>
+    <script th:src="@{/assets/dist/main.iife.js?v={version}(version=${theme.spec.version})}" defer></script>
     <th:block th:if="${head != null}">
       <th:block th:replace="${head}" />
     </th:block>
     <script>
-      main.initColorScheme("[[${theme.config.style.color_scheme}]]",[[${theme.config.style.enable_change_color_scheme}]])
+      // 在脚本加载后立即初始化颜色方案
+      document.addEventListener("DOMContentLoaded", function () {
+        // 等待一小段时间确保main脚本加载完成
+        setTimeout(function () {
+          if (typeof main !== "undefined" && main.initColorScheme) {
+            main.initColorScheme(
+              "[[${theme.config.style.color_scheme}]]",
+              "[[${theme.config.style.enable_change_color_scheme}]]" === "true",
+            );
+          }
+        }, 50);
+      });
     </script>
   </head>
-  <body class="bg-slate-50 dark:bg-slate-900">
+  <body
+    class="hero-pattern min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"
+  >
+    <!-- 添加动态背景装饰 -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div
+        class="absolute -right-40 -top-40 h-80 w-80 animate-float rounded-full bg-gradient-to-br from-primary-400/20 to-accent-400/20 blur-3xl"
+      ></div>
+      <div
+        class="absolute -bottom-40 -left-40 h-96 w-96 animate-float rounded-full bg-gradient-to-tr from-success-400/20 to-primary-400/20 blur-3xl"
+        style="animation-delay: -3s"
+      ></div>
+      <div
+        class="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 transform animate-pulse-slow rounded-full bg-gradient-to-r from-accent-400/10 to-success-400/10 blur-3xl"
+      ></div>
+    </div>
+
     <th:block th:replace="~{modules/header}" />
     <th:block th:if="${hero != null}">
       <th:block th:replace="${hero}" />
@@ -37,11 +64,12 @@
     <th:block th:unless="${hero != null}">
       <th:block th:replace="~{modules/hero :: hero(isHome = true, cover = null, title = null)}" />
     </th:block>
+
     <section
-      class="mx-auto mt-6 grid max-w-7xl grid-cols-1 gap-6 px-4 md:grid-cols-[1fr_18rem] lg:px-6"
+      class="page-enter relative mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-8 px-4 md:grid-cols-[1fr_20rem] lg:px-6"
       th:classappend="${contentClass}"
     >
-      <div class="z-0 min-w-0">
+      <div class="z-10 min-w-0">
         <th:block th:replace="${content}" />
       </div>
       <th:block th:if="${sidebar != null}">
@@ -51,6 +79,7 @@
         <th:block th:replace="~{modules/sidebar :: sidebar(prepend = null)}" />
       </th:block>
     </section>
+
     <th:block th:replace="~{modules/footer}" />
     <th:block th:if="${footer != null}">
       <th:block th:replace="${footer}" />
@@ -61,9 +90,36 @@
       type="button"
       id="btn-scroll-to-top"
       th:aria-label="#{fragment.layout.toTop}"
-      class="fixed bottom-5 right-5 flex items-center justify-center rounded-full bg-white p-3 opacity-0 shadow transition-all duration-300 hover:opacity-70 hover:shadow-lg dark:bg-slate-600 lg:bottom-10 lg:right-10"
+      class="glass-effect fixed bottom-6 right-6 z-50 flex items-center justify-center rounded-full bg-gradient-to-r from-primary-500 to-primary-600 p-4 opacity-0 shadow-2xl transition-all duration-500 hover:scale-110 hover:opacity-90 hover:shadow-glow dark:from-primary-600 dark:to-primary-700 lg:bottom-12 lg:right-12"
     >
-      <span class="i-tabler-chevron-up text-2xl text-gray-600 dark:text-slate-200"></span>
+      <span class="i-tabler-chevron-up text-2xl text-white"></span>
+      <!-- 添加脉冲动画环 -->
+      <div class="absolute inset-0 animate-ping rounded-full border-2 border-primary-400 opacity-30"></div>
     </button>
+
+    <!-- 添加页面加载动画 -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // 为卡片添加交错动画
+        const cards = document.querySelectorAll(".stagger-animation");
+        cards.forEach((card, index) => {
+          card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // 平滑显示回到顶部按钮
+        const scrollButton = document.getElementById("btn-scroll-to-top");
+        if (scrollButton) {
+          window.addEventListener("scroll", function () {
+            if (window.scrollY > 300) {
+              scrollButton.style.opacity = "1";
+              scrollButton.style.transform = "translateY(0)";
+            } else {
+              scrollButton.style.opacity = "0";
+              scrollButton.style.transform = "translateY(20px)";
+            }
+          });
+        }
+      });
+    </script>
   </body>
 </html>

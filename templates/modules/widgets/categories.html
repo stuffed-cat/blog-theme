@@ -1,13 +1,19 @@
-<div
-  class="w-full overflow-hidden rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
->
-  <h2 class="inline-flex items-center gap-2 text-base dark:text-slate-50">
-    <span class="i-tabler-category text-lg"></span>
+<div class="w-full overflow-hidden p-6">
+  <h2 class="gradient-text mb-4 inline-flex items-center gap-3 text-lg font-semibold">
+    <div class="rounded-lg bg-gradient-to-r from-success-500 to-primary-500 p-2 shadow-glow">
+      <span class="i-tabler-category text-xl text-white"></span>
+    </div>
     <th:block th:text="#{widget.categories.title}"></th:block>
   </h2>
-  <div class="mt-2" th:with="categories = ${categoryFinder.listAsTree()}">
-    <ul class="space-y-1">
+
+  <div class="mt-4" th:with="categories = ${categoryFinder.listAsTree()}">
+    <ul class="space-y-2">
       <li th:replace="~{modules/category-tree :: single(categories=${categories})}" />
     </ul>
+  </div>
+
+  <!-- 装饰性底部元素 -->
+  <div class="mt-6 flex justify-center">
+    <div class="h-px w-32 bg-gradient-to-r from-transparent via-success-300 to-transparent dark:via-success-600"></div>
   </div>
 </div>

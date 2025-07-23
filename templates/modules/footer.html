@@ -1,77 +1,141 @@
-<footer th:if="${theme.config.footer.style == 'style_1'}" class="mt-10 bg-white py-8 dark:bg-slate-800">
-  <div class="mx-auto max-w-7xl px-4 sm:flex sm:items-center sm:justify-between lg:px-6">
-    <a href="/" class="mb-4 flex items-center justify-center sm:mb-0 sm:justify-start">
-      <img
-        th:if="${not #strings.isEmpty(theme.config.footer.logo)} or ${not #strings.isEmpty(site.logo)}"
-        th:src="${theme.config.footer.logo ?: site.logo}"
-        class="mr-3 size-8"
-        th:alt="${site.title}"
-      />
-      <span
-        class="self-center whitespace-nowrap text-2xl font-semibold dark:text-slate-50"
-        th:text="${theme.config.footer.title ?: site.title}"
-      >
-      </span>
-    </a>
-    <th:block
-      th:unless="${#strings.isEmpty(theme.config.footer.right_menu)} and ${#strings.isEmpty(theme.config.footer.menu)}"
-    >
-      <ul
-        th:with="menu = ${menuFinder.getByName(theme.config.footer.right_menu ?: theme.config.footer.menu)}"
-        class="mb-6 flex flex-wrap items-center justify-center space-x-4 text-sm text-gray-500 dark:text-slate-200 sm:mb-0 sm:justify-start md:space-x-6"
-      >
-        <li th:each="menuItem : ${menu.menuItems}">
-          <a
-            th:href="@{${menuItem.status.href}}"
-            class="transition-all hover:text-gray-900 hover:underline dark:hover:text-white"
-            th:text="${menuItem.status.displayName}"
-            th:target="${menuItem.spec.target?.value}"
-          ></a>
-        </li>
-      </ul>
-    </th:block>
+<footer th:if="${theme.config.footer.style == 'style_1'}" class="relative mt-16 overflow-hidden">
+  <!-- 装饰性背景 -->
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950"
+  ></div>
+  <div class="from-white/3 absolute inset-0 bg-gradient-to-r to-transparent"></div>
 
-    <th:block th:replace="~{modules/footer-social}" />
+  <!-- 顶部装饰波浪 -->
+  <div class="absolute left-0 right-0 top-0 h-16">
+    <svg
+      viewBox="0 0 1200 120"
+      preserveAspectRatio="none"
+      class="relative block h-16 w-full text-slate-50 dark:text-slate-900"
+    >
+      <path
+        d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+        opacity=".25"
+        fill="currentColor"
+      ></path>
+      <path
+        d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
+        opacity=".5"
+        fill="currentColor"
+      ></path>
+      <path
+        d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
+        fill="currentColor"
+      ></path>
+    </svg>
   </div>
-  <hr class="my-6 border-gray-100 dark:border-slate-700 sm:mx-auto lg:my-8" />
-  <div class="space-y-1">
-    <span
-      class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6"
-      th:if="${not #strings.isEmpty(theme.config.beian.icp_text)}"
-    >
-      <a
-        href="https://beian.miit.gov.cn/"
-        class="hover:underline"
-        target="_blank"
-        th:href="${theme.config.beian.icp_link}"
-        th:text="${theme.config.beian.icp_text}"
-      ></a>
-    </span>
-    <div
-      th:if="${not #strings.isEmpty(theme.config.beian.gongan_text)}"
-      class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6"
-    >
-      <p class="flex items-center justify-center gap-1">
-        <img th:src="@{/assets/images/gongan_beian.png}" class="size-4" alt="gongan_beian" />
-        <a
-          href="https://beian.mps.gov.cn/#/query/webSearch"
-          class="hover:underline"
-          target="_blank"
-          th:href="${theme.config.beian.gongan_link}"
-          th:text="${theme.config.beian.gongan_text}"
-        ></a>
-      </p>
+
+  <div class="glass-effect relative py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:flex sm:items-center sm:justify-between lg:px-6">
+      <a href="/" class="group mb-6 flex items-center justify-center sm:mb-0 sm:justify-start">
+        <div class="relative">
+          <img
+            th:if="${not #strings.isEmpty(theme.config.footer.logo)} or ${not #strings.isEmpty(site.logo)}"
+            th:src="${theme.config.footer.logo ?: site.logo}"
+            class="mr-4 size-10 rounded-lg shadow-lg transition-transform duration-300 group-hover:scale-110"
+            th:alt="${site.title}"
+          />
+          <!-- Logo 发光效果 -->
+          <div
+            class="absolute inset-0 mr-4 size-10 rounded-lg bg-gradient-to-r from-primary-400 to-accent-400 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-20"
+          ></div>
+        </div>
+        <span
+          class="self-center whitespace-nowrap bg-gradient-to-r from-white to-slate-300 bg-clip-text text-2xl font-bold text-transparent"
+          th:text="${theme.config.footer.title ?: site.title}"
+        >
+        </span>
+      </a>
+
+      <th:block
+        th:unless="${#strings.isEmpty(theme.config.footer.right_menu)} and ${#strings.isEmpty(theme.config.footer.menu)}"
+      >
+        <ul
+          th:with="menu = ${menuFinder.getByName(theme.config.footer.right_menu ?: theme.config.footer.menu)}"
+          class="mb-6 flex flex-wrap items-center justify-center space-x-6 text-sm text-slate-300 sm:mb-0 sm:justify-start md:space-x-8"
+        >
+          <li th:each="menuItem : ${menu.menuItems}">
+            <a
+              th:href="@{${menuItem.status.href}}"
+              class="group relative transition-all duration-300 hover:text-white"
+              th:text="${menuItem.status.displayName}"
+              th:target="${menuItem.spec.target?.value}"
+            >
+              <span
+                class="absolute -bottom-1 left-0 h-0.5 w-0 bg-gradient-to-r from-primary-400 to-accent-400 transition-all duration-300 group-hover:w-full"
+              ></span>
+            </a>
+          </li>
+        </ul>
+      </th:block>
+
+      <th:block th:replace="~{modules/footer-social}" />
     </div>
-    <span class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6">
-      ©
-      <th:block th:text="${#dates.format(new java.util.Date().getTime(), 'yyyy')}" />
-      <a href="/" class="hover:underline" th:text="${site.title}"></a>. All Rights Reserved. Powered by
-      <a href="https://halo.run" class="hover:underline" target="_blank">Halo</a> and Cloud by
-      <a href="https://starair.ltd " class="hover:underline" target="_blank">StarAir</a>.
-    </span>
-    <span class="mx-auto block max-w-7xl px-4 text-center text-sm text-gray-500 dark:text-slate-300 lg:px-6">
-      <halo:footer />
-    </span>
+
+    <!-- 装饰性分割线 -->
+    <div class="mx-auto my-8 max-w-7xl px-4 lg:px-6">
+      <div class="h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent"></div>
+    </div>
+
+    <div class="space-y-3">
+      <span
+        class="mx-auto block max-w-7xl px-4 text-center text-sm text-slate-400 lg:px-6"
+        th:if="${not #strings.isEmpty(theme.config.beian.icp_text)}"
+      >
+        <a
+          href="https://beian.miit.gov.cn/"
+          class="transition-colors duration-300 hover:text-white"
+          target="_blank"
+          th:href="${theme.config.beian.icp_link}"
+          th:text="${theme.config.beian.icp_text}"
+        ></a>
+      </span>
+
+      <div
+        th:if="${not #strings.isEmpty(theme.config.beian.gongan_text)}"
+        class="mx-auto block max-w-7xl px-4 text-center text-sm text-slate-400 lg:px-6"
+      >
+        <p class="flex items-center justify-center gap-2">
+          <img th:src="@{/assets/images/gongan_beian.png}" class="size-4" alt="gongan_beian" />
+          <a
+            href="https://beian.mps.gov.cn/#/query/webSearch"
+            class="transition-colors duration-300 hover:text-white"
+            target="_blank"
+            th:href="${theme.config.beian.gongan_link}"
+            th:text="${theme.config.beian.gongan_text}"
+          ></a>
+        </p>
+      </div>
+
+      <span class="mx-auto block max-w-7xl px-4 text-center text-sm text-slate-400 lg:px-6">
+        © <th:block th:text="${#dates.format(new java.util.Date().getTime(), 'yyyy')}" />
+        <a href="/" class="transition-colors duration-300 hover:text-white" th:text="${site.title}"></a>. All Rights
+        Reserved.
+        <br class="sm:hidden" />
+        Powered by
+        <a
+          href="https://halo.run"
+          class="text-primary-400 transition-colors duration-300 hover:text-primary-300"
+          target="_blank"
+          >Halo</a
+        >
+        and Cloud by
+        <a
+          href="https://starair.ltd"
+          class="text-accent-400 transition-colors duration-300 hover:text-accent-300"
+          target="_blank"
+          >StarAir</a
+        >.
+      </span>
+
+      <span class="mx-auto block max-w-7xl px-4 text-center text-xs text-slate-500 lg:px-6">
+        <halo:footer />
+      </span>
+    </div>
   </div>
 </footer>
 

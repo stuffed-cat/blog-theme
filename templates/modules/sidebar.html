@@ -1,10 +1,23 @@
-<aside th:fragment="sidebar (prepend)" class="z-0 hidden w-72 flex-col gap-6 md:flex">
+<aside th:fragment="sidebar (prepend)" class="z-10 hidden w-80 flex-col gap-8 md:flex">
   <th:block th:with="widgets = ${theme.config.sidebar.widgets} ">
     <th:block th:if="${prepend != null}">
       <th:block th:replace="${prepend}" />
     </th:block>
     <th:block th:each="widget : ${widgets}">
-      <th:block th:replace="~{'modules/widgets/'+${widget.value}}" />
+      <div
+        class="glass-effect stagger-animation overflow-hidden rounded-2xl shadow-card transition-all duration-500 hover:shadow-card-hover"
+      >
+        <th:block th:replace="~{'modules/widgets/'+${widget.value}}" />
+      </div>
     </th:block>
   </th:block>
+
+  <!-- 添加装饰性底部元素 -->
+  <div class="glass-effect mt-8 rounded-2xl p-6 text-center">
+    <div class="flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400">
+      <span class="i-tabler-heart animate-pulse text-lg text-red-400"></span>
+      <span class="text-sm">感谢您的访问</span>
+      <span class="i-tabler-heart animate-pulse text-lg text-red-400"></span>
+    </div>
+  </div>
 </aside>

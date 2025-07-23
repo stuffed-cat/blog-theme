@@ -8,8 +8,10 @@ import upvote from "./alpine-data/upvote";
 import share from "./alpine-data/share";
 import uiPermission from "./alpine-data/ui-permission";
 
+// 全局变量声明
 window.Alpine = Alpine;
 
+// Alpine.js 数据注册
 Alpine.data("dropdown", dropdown);
 Alpine.data("colorSchemeSwitcher", colorSchemeSwitcher);
 // @ts-ignore
@@ -19,7 +21,10 @@ Alpine.data("share", share);
 // @ts-ignore
 Alpine.data("uiPermission", uiPermission);
 
-Alpine.start();
+// 延迟启动Alpine.js确保所有准备工作完成
+setTimeout(() => {
+  Alpine.start();
+}, 0);
 
 const onScroll = () => {
   const headerMenu = document.getElementById("header-menu");

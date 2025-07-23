@@ -108,6 +108,71 @@ spec:
           label: 允许访客切换配色
           value: true
 
+        - $formkit: select
+          name: theme_style
+          label: 主题风格
+          value: modern
+          options:
+            - label: 现代风格
+              value: modern
+            - label: 经典风格
+              value: classic
+            - label: 极简风格
+              value: minimal
+          help: "选择不同的主题风格，影响整体视觉效果"
+
+        - $formkit: checkbox
+          name: enable_animations
+          label: 启用动画效果
+          value: true
+          help: "开启后将显示各种过渡动画和交互效果"
+
+        - $formkit: checkbox
+          name: enable_glass_effect
+          label: 启用玻璃形态效果
+          value: true
+          help: "为卡片和菜单添加模糊玻璃效果"
+
+        - $formkit: select
+          name: card_style
+          label: 卡片样式
+          value: elevated
+          options:
+            - label: 浮动阴影
+              value: elevated
+            - label: 边框线条
+              value: outlined
+            - label: 渐变边框
+              value: gradient
+          help: "选择文章卡片的视觉样式"
+
+        - $formkit: color
+          name: primary_color
+          label: 主色调
+          value: "#3b82f6"
+          help: "自定义主题的主要颜色"
+
+        - $formkit: color
+          name: accent_color
+          label: 强调色
+          value: "#8b5cf6"
+          help: "自定义主题的强调颜色"
+
+        - $formkit: select
+          name: font_family
+          label: 字体选择
+          value: system
+          options:
+            - label: 系统默认
+              value: system
+            - label: 思源黑体
+              value: source-han
+            - label: 苹方字体
+              value: pingfang
+            - label: 微软雅黑
+              value: microsoft-yahei
+          help: "选择网站的主要字体"
+
     - group: post
       label: 文章
       formSchema:

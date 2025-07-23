@@ -7,18 +7,18 @@ metadata:
     # https://halo.run/store/apps/app-KgWqR
     "store.halo.run/app-id": "app-KgWqR"
 spec:
-  displayName: NEXT Cat Theme
+  displayName: NEXT Cat Theme - 美化版
   author:
-    name: Halo
+    name: Halo & 美化增强
     website: https://www.halo.run
-  description: This is hanxi-cat blog theme
+  description: 这是一个经过美化增强的 hanxi-cat 博客主题，具有现代化的视觉效果和丰富的交互动画
   logo: https://www.halo.run/logo
   homepage: https://www.halo.run/store/apps/app-KgWqR
   repo: https://code-dev.online/root/next-cat-theme
   issues: https://code-dev.online/root/next-cat-theme/-/issues
   settingName: "next-cat-theme-setting"
   configMapName: "next-cat-theme-configMap"
-  version: 1.12.5
+  version: 2.0.0
   requires: ">=2.20.0"
   license:
     - name: "GPL-3.0"
