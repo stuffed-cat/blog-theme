@@ -58,11 +58,13 @@
     </div>
 
     <th:block th:replace="~{modules/header}" />
-    <th:block th:if="${hero != null}">
-      <th:block th:replace="${hero}" />
-    </th:block>
-    <th:block th:unless="${hero != null}">
-      <th:block th:replace="~{modules/hero :: hero(isHome = true, cover = null, title = null)}" />
+    <th:block th:unless="${hero == 'none'}">
+      <th:block th:if="${hero != null}">
+        <th:block th:replace="${hero}" />
+      </th:block>
+      <th:block th:if="${hero == null}">
+        <th:block th:replace="~{modules/hero :: hero(isHome = true, cover = null, title = null)}" />
+      </th:block>
     </th:block>
 
     <section
