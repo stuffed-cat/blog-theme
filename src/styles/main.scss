@@ -284,6 +284,75 @@ html {
   }
 }
 
+// 通用文章内容容器样式 - 确保所有内容类型都有正确的列表样式
+article, .post-content, .page-content, #content {
+  // 列表样式
+  ul, ol {
+    margin: 1em 0;
+    padding-left: 2em;
+    line-height: 1.7;
+    
+    li {
+      margin: 0.25em 0;
+      position: relative;
+      
+      // 列表项内的段落样式
+      p {
+        margin: 0.5em 0;
+        
+        &:first-child {
+          margin-top: 0;
+        }
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+      
+      // 嵌套列表样式
+      ul, ol {
+        margin: 0.5em 0;
+        padding-left: 1.5em;
+      }
+    }
+  }
+  
+  // 无序列表样式
+  ul {
+    list-style-type: disc !important;
+    
+    ul {
+      list-style-type: circle !important;
+      
+      ul {
+        list-style-type: square !important;
+      }
+    }
+  }
+  
+  // 有序列表样式
+  ol {
+    list-style-type: decimal !important;
+    
+    ol {
+      list-style-type: lower-alpha !important;
+      
+      ol {
+        list-style-type: lower-roman !important;
+      }
+    }
+  }
+  
+  // 确保列表在暗色模式下的可读性
+  .dark & {
+    ul, ol {
+      li {
+        color: #e2e8f0;
+      }
+    }
+  }
+}
+
 .tailwind-typography {
   // 移除@apply指令，直接使用CSS
   .prose {
@@ -304,6 +373,63 @@ html {
         background: linear-gradient(135deg, #3b82f6, #8b5cf6);
         border-radius: 2px;
       }
+    }
+  }
+  
+  // 列表样式定义
+  ul, ol {
+    margin: 1em 0;
+    padding-left: 2em;
+    line-height: 1.6;
+    
+    li {
+      margin: 0.25em 0;
+      position: relative;
+      
+      // 确保嵌套列表的正确缩进
+      ul, ol {
+        margin: 0.5em 0;
+        padding-left: 1.5em;
+      }
+    }
+  }
+  
+  // 无序列表样式
+  ul {
+    list-style-type: disc;
+    
+    ul {
+      list-style-type: circle;
+      
+      ul {
+        list-style-type: square;
+      }
+    }
+  }
+  
+  // 有序列表样式
+  ol {
+    list-style-type: decimal;
+    
+    ol {
+      list-style-type: lower-alpha;
+      
+      ol {
+        list-style-type: lower-roman;
+      }
+    }
+  }
+  
+  // 列表项内段落的特殊处理
+  li > p {
+    margin: 0.5em 0;
+    
+    &:first-child {
+      margin-top: 0;
+    }
+    
+    &:last-child {
+      margin-bottom: 0;
     }
   }
   
