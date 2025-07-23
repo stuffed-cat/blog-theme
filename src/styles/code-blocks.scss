@@ -7,7 +7,7 @@ pre {
   font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 }
 
-/* 代码块容器样式 */
+/* 代码块容器样式 - 默认 (亮色模式) */
 .markdown-body pre,
 .tailwind-typography pre,
 pre {
@@ -16,13 +16,12 @@ pre {
   padding: 1.5rem !important;
   border-radius: 12px !important;
   overflow-x: auto;
-  background: linear-gradient(135deg, #1e293b, #334155) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
-  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
   font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
   font-size: 14px !important;
   line-height: 1.6 !important;
-  color: #e2e8f0 !important;
   
   /* 确保在文章内容中正确显示 */
   width: 100%;
@@ -30,9 +29,7 @@ pre {
   box-sizing: border-box;
 
   code {
-    background: transparent !important;
     border: none !important;
-    padding: 0 !important;
     border-radius: 0 !important;
     color: inherit !important;
     font-family: inherit !important;
@@ -44,33 +41,31 @@ pre {
   }
 }
 
-/* 浅色模式样式 */
-.light .markdown-body pre,
-.light .tailwind-typography pre,
-body:not(.dark) .markdown-body pre,
-body:not(.dark) .tailwind-typography pre,
-body:not(.dark) pre {
-  background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
-  border-color: rgba(59, 130, 246, 0.2) !important;
-  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1) !important;
-  color: #334155 !important;
+/* 暗色模式样式 */
+.dark .markdown-body pre,
+.dark .tailwind-typography pre,
+.dark pre {
+  background: linear-gradient(135deg, #0f172a, #1e293b) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
 }
 
-/* 内联代码样式 */
+/* 内联代码样式 - 默认 (亮色模式) */
 :not(pre) > code {
-  background: rgba(100, 116, 139, 0.15);
+  background: rgba(59, 130, 246, 0.1);
   padding: 0.2em 0.4em;
   border-radius: 4px;
   font-size: 0.9em;
-  color: #e11d48;
-  border: 1px solid rgba(100, 116, 139, 0.2);
+  color: #1e40af;
+  border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
-.light :not(pre) > code,
-body:not(.dark) :not(pre) > code {
-  background: rgba(59, 130, 246, 0.1);
-  color: #1e40af;
-  border-color: rgba(59, 130, 246, 0.2);
+/* 内联代码暗色模式 */
+.dark :not(pre) > code {
+  background: rgba(148, 163, 184, 0.2);
+  color: #f87171;
+  border-color: rgba(148, 163, 184, 0.3);
 }
 
 /* 代码块工具栏样式 */
@@ -78,12 +73,12 @@ body:not(.dark) :not(pre) > code {
   position: relative;
 }
 
-/* 语言标签样式 */
+/* 语言标签样式 - 默认 (亮色模式) */
 .code-language {
   position: absolute;
   top: 8px;
   right: 60px;
-  background: rgba(59, 130, 246, 0.8);
+  background: rgba(59, 130, 246, 0.9);
   color: white;
   padding: 2px 8px;
   border-radius: 4px;
@@ -100,17 +95,24 @@ body:not(.dark) :not(pre) > code {
   text-overflow: ellipsis;
 }
 
-.light .code-language,
-body:not(.dark) .code-language {
-  background: rgba(59, 130, 246, 0.9);
+/* 语言标签暗色模式 */
+.dark .code-language {
+  background: rgba(99, 102, 241, 0.8);
+  color: #e2e8f0;
 }
 
-/* 复制按钮样式 */
+.dark .code-language,
+body.dark .code-language {
+  background: rgba(99, 102, 241, 0.8);
+  color: #e2e8f0;
+}
+
+/* 复制按钮样式 - 默认 (亮色模式) */
 .copy-button {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: rgba(100, 116, 139, 0.8);
+  background: rgba(71, 85, 105, 0.8);
   border: none;
   border-radius: 6px;
   padding: 8px;
@@ -129,7 +131,7 @@ body:not(.dark) .code-language {
 
   &:hover {
     opacity: 1;
-    background: rgba(100, 116, 139, 1);
+    background: rgba(71, 85, 105, 1);
     transform: translateY(-1px);
   }
 
@@ -144,16 +146,18 @@ body:not(.dark) .code-language {
   }
 }
 
-.light .copy-button,
-body:not(.dark) .copy-button {
-  background: rgba(71, 85, 105, 0.8);
+/* 复制按钮暗色模式 */
+.dark .copy-button {
+  background: rgba(100, 116, 139, 0.9);
+  color: #e2e8f0;
   
   &:hover {
-    background: rgba(71, 85, 105, 1);
+    background: rgba(100, 116, 139, 1);
+    color: white;
   }
 }
 
-/* 行号样式 */
+/* 行号样式 - 默认 (亮色模式) */
 .line-numbers {
   position: relative;
   padding-left: 3.8em !important;
@@ -166,7 +170,7 @@ body:not(.dark) .copy-button {
     left: 0;
     width: 3em;
     letter-spacing: -1px;
-    border-right: 1px solid rgba(148, 163, 184, 0.3);
+    border-right: 1px solid rgba(71, 85, 105, 0.3);
     padding-right: 0.5rem;
     /* 确保行号与代码行高度一致 */
     line-height: 1.6;
@@ -179,7 +183,7 @@ body:not(.dark) .copy-button {
 
       &:before {
         content: counter(linenumber);
-        color: rgba(148, 163, 184, 0.6);
+        color: rgba(71, 85, 105, 0.6);
         display: block;
         padding-right: 0.8em;
         text-align: right;
@@ -197,50 +201,48 @@ body:not(.dark) .copy-button {
   }
 }
 
-.light .line-numbers .line-numbers-rows,
-body:not(.dark) .line-numbers .line-numbers-rows {
-  border-right-color: rgba(71, 85, 105, 0.3);
+/* 行号暗色模式 */
+.dark .line-numbers .line-numbers-rows {
+  border-right-color: rgba(148, 163, 184, 0.4);
 
   > span:before {
-    color: rgba(71, 85, 105, 0.6);
+    color: rgba(148, 163, 184, 0.7);
   }
 }
 
-/* 代码块滚动条样式 */
+/* 代码块滚动条样式 - 默认 (亮色模式) */
 pre::-webkit-scrollbar {
   height: 8px;
 }
 
 pre::-webkit-scrollbar-track {
-  background: rgba(100, 116, 139, 0.2);
+  background: rgba(71, 85, 105, 0.1);
   border-radius: 4px;
 }
 
 pre::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.5);
+  background: rgba(71, 85, 105, 0.4);
   border-radius: 4px;
 }
 
 pre::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.7);
-}
-
-.light pre::-webkit-scrollbar-track,
-body:not(.dark) pre::-webkit-scrollbar-track {
-  background: rgba(71, 85, 105, 0.1);
-}
-
-.light pre::-webkit-scrollbar-thumb,
-body:not(.dark) pre::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.4);
-}
-
-.light pre::-webkit-scrollbar-thumb:hover,
-body:not(.dark) pre::-webkit-scrollbar-thumb:hover {
   background: rgba(71, 85, 105, 0.6);
 }
 
-/* 选择文本样式 */
+/* 滚动条暗色模式 */
+.dark pre::-webkit-scrollbar-track {
+  background: rgba(100, 116, 139, 0.3);
+}
+
+.dark pre::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.dark pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+/* 选择文本样式 - 默认 (亮色模式) */
 pre::selection,
 pre *::selection {
   background: rgba(59, 130, 246, 0.3);
@@ -249,6 +251,17 @@ pre *::selection {
 pre::-moz-selection,
 pre *::-moz-selection {
   background: rgba(59, 130, 246, 0.3);
+}
+
+/* 选择文本暗色模式 */
+.dark pre::selection,
+.dark pre *::selection {
+  background: rgba(99, 102, 241, 0.4);
+}
+
+.dark pre::-moz-selection,
+.dark pre *::-moz-selection {
+  background: rgba(99, 102, 241, 0.4);
 }
 
 /* 响应式设计 */
