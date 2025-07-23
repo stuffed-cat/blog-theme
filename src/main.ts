@@ -7,10 +7,19 @@ import colorSchemeSwitcher from "./alpine-data/color-scheme-switcher";
 import upvote from "./alpine-data/upvote";
 import share from "./alpine-data/share";
 import uiPermission from "./alpine-data/ui-permission";
-import { codeHighlighter } from "./alpine-data/code-highlighter";
+import { codeHighlighter, CodeHighlighter } from "./alpine-data/code-highlighter";
 
 // 全局变量声明
 window.Alpine = Alpine;
+
+// 扩展Window接口
+declare global {
+  interface Window {
+    Alpine: typeof Alpine;
+    codeHighlighter: CodeHighlighter;
+    initCodeHighlight: () => void;
+  }
+}
 
 // Alpine.js 数据注册
 Alpine.data("dropdown", dropdown);
@@ -59,10 +68,12 @@ export function generateToc() {
     tocScrollOffset: 50,
   });
 
-  // 初始化代码高亮
+  // 初始化代码高亮 - 延迟更长时间确保所有内容都已加载
   setTimeout(() => {
-    codeHighlighter.autoDetectAndHighlight();
-  }, 100);
+    if (window.codeHighlighter) {
+      codeHighlighter.autoDetectAndHighlight();
+    }
+  }, 300);
 }
 
 type ColorSchemeType = "system" | "dark" | "light";
@@ -128,4 +139,18 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollToTopButton.style.opacity = "0";
     }
   }
+
+  // 确保代码高亮在DOM完全加载后初始化
+  setTimeout(() => {
+    if (window.codeHighlighter) {
+      window.codeHighlighter.autoDetectAndHighlight();
+    }
+  }, 500);
 });
+
+// 添加全局函数供模板调用
+window.initCodeHighlight = function () {
+  if (window.codeHighlighter) {
+    window.codeHighlighter.autoDetectAndHighlight();
+  }
+};

@@ -28,18 +28,35 @@
   </th:block>
   <th:block th:fragment="footer">
     <script>
+      // 生成目录
       main.generateToc();
-      // 确保代码高亮正常工作
-      if (window.codeHighlighter) {
-        setTimeout(() => {
+
+      // 确保代码高亮正常工作 - 使用多种方式确保可靠性
+      function initializeCodeHighlight() {
+        if (window.codeHighlighter) {
+          console.log("Initializing code highlighter...");
           window.codeHighlighter.autoDetectAndHighlight();
-        }, 200);
+        } else if (window.initCodeHighlight) {
+          console.log("Using backup code highlight initialization...");
+          window.initCodeHighlight();
+        } else {
+          console.warn("Code highlighter not available");
+        }
       }
+
+      // 立即尝试初始化
+      initializeCodeHighlight();
+
+      // 如果第一次失败，再次尝试
+      setTimeout(initializeCodeHighlight, 300);
+
+      // 最后一次尝试（确保万无一失）
+      setTimeout(initializeCodeHighlight, 800);
     </script>
   </th:block>
   <th:block th:fragment="sidebar_prepend">
     <div
-      class="toc-container sticky top-20 z-[5] w-full cursor-pointer rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
+      class="toc-container top-20 z-[5] w-full cursor-pointer rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
     >
       <h2 class="inline-flex items-center gap-2 text-base dark:text-slate-50">
         <span class="i-tabler-list text-lg"></span>

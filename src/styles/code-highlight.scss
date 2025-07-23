@@ -1,4 +1,56 @@
+// 确保Prism.js正常工作的关键样式
+// 优先级必须足够高以覆盖其他样式
+
+/* 修复可能的CSS冲突 */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #e2e8f0 !important;
+  background: none !important;
+  text-shadow: none !important;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+  direction: ltr !important;
+  text-align: left !important;
+  white-space: pre !important;
+  word-spacing: normal !important;
+  word-break: normal !important;
+  word-wrap: normal !important;
+  line-height: 1.6 !important;
+  tab-size: 4 !important;
+  hyphens: none !important;
+}
+
+/* 确保代码块不被其他样式覆盖 */
+pre[class*="language-"]::-moz-selection,
+pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection,
+code[class*="language-"] ::-moz-selection {
+  background: rgba(59, 130, 246, 0.3) !important;
+}
+
+pre[class*="language-"]::selection,
+pre[class*="language-"] ::selection,
+code[class*="language-"]::selection,
+code[class*="language-"] ::selection {
+  background: rgba(59, 130, 246, 0.3) !important;
+}
+
 // 自定义Prism.js主题 - 现代深色风格
+
+// 重置代码块基础样式，提高优先级
+pre:not(.line-numbers) code[class*="language-"],
+pre[class*="language-"] {
+  color: #e2e8f0;
+  background: none;
+  text-shadow: none;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  tab-size: 4;
+  hyphens: none;
+}
 
 // 基础代码块样式（适用于所有pre code）- 使用更高优先级覆盖其他样式
 .markdown-body pre,
@@ -25,6 +77,8 @@ pre {
     color: inherit !important;
     font-family: inherit !important;
     font-size: inherit !important;
+    white-space: pre !important;
+    display: block !important;
   }
 }
 

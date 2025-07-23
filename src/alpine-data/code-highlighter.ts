@@ -38,22 +38,18 @@ export class CodeHighlighter {
 
   constructor() {
     this.init();
-    // 确保在DOM加载完成后也初始化
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => {
-        setTimeout(() => this.autoDetectAndHighlight(), 100);
-      });
-    } else {
-      setTimeout(() => this.autoDetectAndHighlight(), 100);
-    }
   }
 
   private init() {
     if (this.initialized) return;
 
-    // 配置Prism.js
-    (window as any).Prism = (window as any).Prism || {};
-    (window as any).Prism.manual = true;
+    // 配置Prism.js - 必须在导入之前设置
+    if (typeof window !== "undefined") {
+      (window as any).Prism = (window as any).Prism || {};
+      (window as any).Prism.manual = true;
+      // 禁用自动高亮
+      (window as any).Prism.disableWorkerMessageHandler = true;
+    }
 
     this.initialized = true;
   }
@@ -63,11 +59,27 @@ export class CodeHighlighter {
       this.init();
     }
 
-    // 高亮所有代码块
-    Prism.highlightAll();
+    try {
+      // 确保Prism已加载
+      if (typeof Prism === "undefined") {
+        console.error("Prism.js is not available");
+        return;
+      }
 
-    // 为代码块添加额外的功能
-    this.enhanceCodeBlocks();
+      // 手动高亮所有代码块，因为我们使用了manual模式
+      document.querySelectorAll('pre[class*="language-"] code, code[class*="language-"]').forEach((element) => {
+        try {
+          Prism.highlightElement(element);
+        } catch (error) {
+          console.warn("Failed to highlight individual element:", error);
+        }
+      });
+
+      // 为代码块添加额外的功能
+      this.enhanceCodeBlocks();
+    } catch (error) {
+      console.error("Failed to highlight all code blocks:", error);
+    }
   }
 
   public highlightElement(element: Element) {
@@ -75,8 +87,23 @@ export class CodeHighlighter {
       this.init();
     }
 
-    Prism.highlightElement(element);
-    this.enhanceCodeBlock(element.closest("pre") as HTMLElement);
+    try {
+      // 确保元素存在并且是有效的代码元素
+      if (!element || !element.textContent) {
+        return;
+      }
+
+      // 使用Prism高亮元素
+      Prism.highlightElement(element);
+
+      // 增强代码块
+      const pre = element.closest("pre") as HTMLElement;
+      if (pre) {
+        this.enhanceCodeBlock(pre);
+      }
+    } catch (error) {
+      console.error("Failed to highlight element:", error, element);
+    }
   }
 
   private enhanceCodeBlocks() {
@@ -191,12 +218,34 @@ export class CodeHighlighter {
   }
 
   public autoDetectAndHighlight() {
+    // 确保Prism已经加载
+    if (typeof Prism === "undefined") {
+      console.warn("Prism.js is not loaded");
+      return;
+    }
+
     // 检查主题配置是否启用代码高亮
     const enableCodeHighlight = (window as any).themeConfig?.post?.enable_code_highlight !== false;
     if (!enableCodeHighlight) {
       return;
     }
 
+    try {
+      // 等待DOM完全加载
+      if (document.readyState !== "complete") {
+        document.addEventListener("DOMContentLoaded", () => {
+          setTimeout(() => this.performHighlighting(), 100);
+        });
+        return;
+      }
+
+      this.performHighlighting();
+    } catch (error) {
+      console.error("Code highlighting failed:", error);
+    }
+  }
+
+  private performHighlighting() {
     // 处理所有的pre code组合，无论是否有语言类
     document.querySelectorAll("pre").forEach((pre) => {
       const code = pre.querySelector("code");
@@ -211,12 +260,20 @@ export class CodeHighlighter {
       }
 
       // 高亮代码
-      this.highlightElement(code);
+      try {
+        this.highlightElement(code);
+      } catch (error) {
+        console.warn("Failed to highlight element:", error);
+      }
     });
 
     // 也处理已经有语言类的代码块
     document.querySelectorAll('pre[class*="language-"] code').forEach((code) => {
-      this.highlightElement(code);
+      try {
+        this.highlightElement(code);
+      } catch (error) {
+        console.warn("Failed to highlight element:", error);
+      }
     });
   }
 
@@ -244,6 +301,29 @@ export class CodeHighlighter {
     if (code.includes("$") && code.includes("#!/bin/bash")) return "bash";
 
     return "text";
+  }
+
+  public debugHighlighter() {
+    console.log("=== Code Highlighter Debug Info ===");
+    console.log("Initialized:", this.initialized);
+    console.log("Prism available:", typeof Prism !== "undefined");
+    console.log("Prism manual mode:", (window as any).Prism?.manual);
+
+    const codeBlocks = document.querySelectorAll("pre code");
+    console.log("Total code blocks found:", codeBlocks.length);
+
+    const languageBlocks = document.querySelectorAll('pre[class*="language-"]');
+    console.log("Language-specific blocks:", languageBlocks.length);
+
+    const highlightedBlocks = document.querySelectorAll(".token");
+    console.log("Highlighted tokens found:", highlightedBlocks.length);
+
+    // 检查主题配置
+    const themeConfig = (window as any).themeConfig;
+    console.log("Theme config available:", !!themeConfig);
+    console.log("Code highlight enabled:", themeConfig?.post?.enable_code_highlight !== false);
+
+    console.log("=== End Debug Info ===");
   }
 }
 
