@@ -1,7 +1,7 @@
 <!doctype html>
 <html
   xmlns:th="https://www.thymeleaf.org"
-  th:replace="~{modules/layout :: html(title = |#{page.links.title} - ${site.title}|, hero = 'none', content = ~{::content}, head = null, footer = null, sidebar = null, contentClass = '')}"
+  th:replace="~{modules/layout :: html(title = |${site.title} - #{page.links.title} - ${site.subtitle}|, hero = 'none', content = ~{::content}, head = null, footer = null, sidebar = null, contentClass = '')}"
 >
   <th:block th:fragment="content">
     <div class="rounded-xl bg-white p-4 dark:bg-slate-800">
