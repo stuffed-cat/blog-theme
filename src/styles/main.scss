@@ -98,8 +98,76 @@ html {
 
 .menu-sticky {
   filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.04)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1));
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+}
+
+// 友情链接提交插件样式定制
+:root {
+  // 基础样式
+  --link-submit-widget-base-font-size: 14px;
+  --link-submit-widget-base-font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --link-submit-widget-base-rounded: 12px;
+  --link-submit-widget-base-bg-color: #ffffff;
+  
+  // 模态框样式 - 确保在最上层，使用最大安全整数值
+  --link-submit-widget-modal-layer-color: rgba(15, 23, 42, 0.75);
+  --link-submit-widget-modal-z-index: 2147483647;
+  
+  // 表单样式
+  --link-submit-widget-form-bg-color: #ffffff;
+  --link-submit-widget-form-border-color: #e2e8f0;
+  --link-submit-widget-form-text-color: #1e293b;
+  --link-submit-widget-form-label-color: #374151;
+  --link-submit-widget-form-placeholder-color: #9ca3af;
+  
+  // 按钮样式
+  --link-submit-widget-form-button-bg-color: #3b82f6;
+  --link-submit-widget-form-button-text-color: #ffffff;
+  --link-submit-widget-form-button-hover-bg-color: #2563eb;
+}
+
+// 暗色主题下的样式
+.dark {
+  --link-submit-widget-base-bg-color: #0f172a;
+  --link-submit-widget-modal-layer-color: rgba(0, 0, 0, 0.85);
+  --link-submit-widget-form-bg-color: #1e293b;
+  --link-submit-widget-form-border-color: #334155;
+  --link-submit-widget-form-text-color: #f1f5f9;
+  --link-submit-widget-form-label-color: #cbd5e1;
+  --link-submit-widget-form-placeholder-color: #64748b;
+  --link-submit-widget-form-button-bg-color: #3b82f6;
+  --link-submit-widget-form-button-text-color: #ffffff;
+  --link-submit-widget-form-button-hover-bg-color: #1d4ed8;
+}
+
+// 确保友情链接提交弹窗在最上层 - 使用最大安全整数值
+[data-link-submit-widget] {
+  z-index: 2147483647 !important;
+}
+
+// 友情链接提交弹窗遮罩层
+[data-link-submit-widget-overlay] {
+  z-index: 2147483646 !important;
+}
+
+// 针对可能的插件容器类名进行额外保障
+.link-submit-widget,
+.link-submit-modal,
+.link-submit-dialog,
+[class*="link-submit"] {
+  z-index: 2147483647 !important;
+  position: fixed !important;
+}
+
+// 确保弹窗遮罩层覆盖所有内容
+.link-submit-widget-overlay,
+.link-submit-modal-overlay,
+[class*="link-submit"][class*="overlay"] {
+  z-index: 2147483646 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
 }
 
 .toc-list-item > .toc-list {
@@ -550,20 +618,20 @@ select {
   &:nth-child(6) { animation-delay: 0.6s; }
 }
 
-// Header层级管理增强 - 彻底解决层级问题
+// Header层级管理 - 合理设置层级
 #header-menu {
-  // 确保header始终在最高层级，突破任何层叠上下文
+  // header使用适中的层级，为弹窗留出空间
   position: sticky !important;
   top: 0 !important;
-  z-index: 2147483647 !important; // 使用最大安全整数值
+  z-index: 1000 !important; // 使用合理的层级值
   // 使用transform强制创建新的层叠上下文
   transform: translateZ(0) !important;
   // 确保不被任何filter或backdrop-filter影响
   isolation: isolate !important;
   
-  // 所有下拉菜单也使用超高层级
+  // 所有下拉菜单使用稍高一点的层级
   .menu-dropdown {
-    z-index: 2147483646 !important;
+    z-index: 1010 !important;
     // 同样使用transform确保层级
     transform: translateZ(0) !important;
     isolation: isolate !important;
@@ -571,26 +639,26 @@ select {
   
   // 移动端菜单背景遮罩
   .mobile-menu-backdrop {
-    z-index: 2147483645 !important;
+    z-index: 1005 !important;
     transform: translateZ(0) !important;
     isolation: isolate !important;
   }
   
   // 移动端菜单内容
   .mobile-menu-content {
-    z-index: 2147483645 !important;
+    z-index: 1005 !important;
     transform: translateZ(0) !important;
     isolation: isolate !important;
   }
 }
 
-// 确保模态框不会覆盖header
+// 确保模态框在合理层级
 .modal-backdrop {
-  z-index: 50 !important;
+  z-index: 2000 !important;
 }
 
 .modal-content {
-  z-index: 50 !important;
+  z-index: 2010 !important;
 }
 
 // 解决hero组件的relative定位对header层级的影响
@@ -615,27 +683,12 @@ select {
   }
 }
 
-// 全局层级控制 - 确保没有元素能够覆盖header
-* {
-  // 限制所有元素的最大z-index，除了header
-  &:not(#header-menu):not(#header-menu *) {
-    z-index: auto !important;
-  }
-}
+// 移除过于严格的全局层级控制，允许插件弹窗正常工作
 
 // 特殊元素的层级控制
 .modal,
 .dropdown,
 .tooltip,
 .popover {
-  z-index: 1000 !important; // 远低于header
-}
-
-// 确保所有定位元素都不会影响header
-.relative,
-.absolute,
-.fixed {
-  &:not(#header-menu):not(#header-menu *) {
-    z-index: auto !important;
-  }
+  z-index: 500 !important; // 适中的层级
 }

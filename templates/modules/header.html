@@ -1,7 +1,7 @@
 <header
   id="header-menu"
   class="sticky top-0 flex h-16 bg-white/80 py-3 shadow-sm backdrop-blur-md transition-all dark:bg-gray-800/80"
-  style="z-index: 2147483647 !important"
+  style="z-index: 999 !important"
   x-data="{ open : false }"
   th:with="menu = ${menuFinder.getPrimary()}"
 >
@@ -49,7 +49,7 @@
             x-transition:leave-start="transform opacity-100 scale-100"
             x-transition:leave-end="transform opacity-0 scale-95"
             class="menu-dropdown absolute left-0 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white/90 shadow backdrop-blur-md dark:divide-slate-600 dark:bg-slate-700/90"
-            style="z-index: 2147483646 !important"
+            style="z-index: 1005 !important"
           >
             <li
               th:each="childMenuItem : ${menuItem.children}"
@@ -142,7 +142,7 @@
               x-transition:leave-start="transform opacity-100 scale-100"
               x-transition:leave-end="transform opacity-0 scale-95"
               class="absolute right-0 mt-2 w-40 divide-y divide-gray-50 overflow-hidden rounded bg-white/90 shadow backdrop-blur-md dark:divide-slate-600 dark:bg-slate-700/90"
-              style="z-index: 2147483646 !important"
+              style="z-index: 1005 !important"
             >
               <li
                 sec:authorize="isAuthenticated()"
