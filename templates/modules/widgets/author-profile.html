@@ -1,0 +1,46 @@
+<div
+  class="w-full overflow-hidden rounded-xl bg-white p-3 shadow transition-all duration-500 hover:shadow-md dark:bg-slate-800"
+>
+  <div class="flex flex-col items-center justify-center gap-4">
+    <!-- 作者头像 -->
+    <div class="relative h-24 w-24">
+      <img
+        th:src="${author.spec.avatar ?: '/templates/assets/images/default-avatar.svg'}"
+        th:alt="${author.spec.displayName}"
+        width="96"
+        height="96"
+        class="size-full rounded-full object-cover"
+      />
+    </div>
+
+    <!-- 作者名称 -->
+    <div>
+      <h1 class="text-2xl font-medium dark:text-slate-50" th:text="${author.spec.displayName}"></h1>
+    </div>
+
+    <!-- 作者简介 -->
+    <div th:if="${not #strings.isEmpty(author.spec.bio)}">
+      <p class="text-center text-sm text-gray-700 dark:text-slate-300" th:text="${author.spec.bio}"></p>
+    </div>
+
+    <!-- 作者邮箱 -->
+    <div th:if="${not #strings.isEmpty(author.spec.email)}" class="flex items-center gap-2">
+      <span class="i-tabler-mail text-gray-600 dark:text-slate-400"></span>
+      <span class="text-sm text-gray-600 dark:text-slate-400" th:text="${author.spec.email}"></span>
+    </div>
+
+    <!-- 作者统计信息 -->
+    <div class="grid grid-cols-1 gap-5">
+      <div class="inline-flex flex-col items-center">
+        <span
+          class="text-xl font-medium tabular-nums text-gray-900 dark:text-slate-100"
+          th:text="${posts.total}"
+        ></span>
+        <span
+          class="text-xs font-light text-gray-600 dark:text-slate-300"
+          th:text="#{widget.profile.postCount.label}"
+        ></span>
+      </div>
+    </div>
+  </div>
+</div>
