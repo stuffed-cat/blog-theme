@@ -150,6 +150,30 @@
               >
                 <a
                   class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                  th:href="@{'/authors/' + ${currentUser.name}}"
+                  th:text="#{fragment.header.homepage}"
+                >
+                  用户首页
+                </a>
+              </li>
+              <li
+                sec:authorize="isAuthenticated()"
+                class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+              >
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
+                  th:href="@{'/uc'}"
+                  th:text="#{fragment.header.profile}"
+                >
+                  个人中心
+                </a>
+              </li>
+              <li
+                sec:authorize="isAuthenticated()"
+                class="flex w-full items-center text-left text-sm hover:bg-gray-50 dark:hover:bg-slate-600"
+              >
+                <a
+                  class="size-full truncate px-4 py-2 text-gray-600 hover:text-blue-600 dark:text-slate-50 dark:hover:text-gray-300"
                   href="/console"
                   target="_blank"
                   th:text="#{fragment.header.console}"
