@@ -19,6 +19,13 @@
         "jsModule.share.native": `[(#{jsModule.share.native})]`,
         "jsModule.share.windowTitle": `[(#{jsModule.share.windowTitle})]`,
         "jsModule.upvote.networkError": `[(#{jsModule.upvote.networkError})]`,
+        "jsModule.contextMenu.copy": `[(#{jsModule.contextMenu.copy})]`,
+        "jsModule.contextMenu.selectAll": `[(#{jsModule.contextMenu.selectAll})]`,
+        "jsModule.contextMenu.openLink": `[(#{jsModule.contextMenu.openLink})]`,
+        "jsModule.contextMenu.copyLink": `[(#{jsModule.contextMenu.copyLink})]`,
+        "jsModule.contextMenu.refresh": `[(#{jsModule.contextMenu.refresh})]`,
+        "jsModule.contextMenu.back": `[(#{jsModule.contextMenu.back})]`,
+        "jsModule.contextMenu.forward": `[(#{jsModule.contextMenu.forward})]`,
       };
     </script>
     <script th:src="@{/assets/dist/main.iife.js?v={version}(version=${theme.spec.version})}" defer></script>
@@ -98,6 +105,9 @@
       <!-- 添加脉冲动画环 -->
       <div class="absolute inset-0 animate-ping rounded-full border-2 border-primary-400 opacity-30"></div>
     </button>
+
+    <!-- 右键菜单组件 -->
+    <th:block th:replace="~{modules/context-menu}" />
 
     <!-- 添加页面加载动画 -->
     <script>

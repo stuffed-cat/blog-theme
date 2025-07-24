@@ -1,0 +1,207 @@
+<!-- Firefox调试版右键菜单 -->
+<div
+  id="context-menu-debug"
+  style="
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px;
+    z-index: 10000;
+    font-size: 12px;
+    border-radius: 4px;
+    display: none;
+  "
+>
+  <div>Alpine.js: <span id="alpine-status">未检测</span></div>
+  <div>右键事件: <span id="contextmenu-status">未触发</span></div>
+  <div>菜单元素: <span id="menu-element-status">未找到</span></div>
+  <div>菜单数据: <span id="menu-data-status">未获取</span></div>
+</div>
+
+<!-- 简化版右键菜单组件 -->
+<div
+  x-data="contextMenu()"
+  x-show="visible"
+  class="context-menu"
+  x-bind:style="'left: ' + x + 'px; top: ' + y + 'px; display: ' + (visible ? 'block' : 'none')"
+  @click.stop
+>
+  <template x-for="(item, index) in items">
+    <div x-bind:key="index">
+      <!-- 分隔线 -->
+      <div
+        x-show="item.separator"
+        class="context-menu-separator"
+        style="height: 1px; background: #ccc; margin: 4px 0"
+      ></div>
+
+      <!-- 菜单项 -->
+      <div
+        x-show="!item.separator"
+        class="context-menu-item"
+        style="padding: 8px 16px; cursor: pointer; display: flex; align-items: center; gap: 12px"
+        x-bind:style="item.disabled ? 'opacity: 0.5; cursor: not-allowed;' : ''"
+        @click="handleItemClick(item)"
+        @mouseover="$el.style.backgroundColor = '#eff6ff'"
+        @mouseout="$el.style.backgroundColor = 'transparent'"
+      >
+        <!-- 图标占位 -->
+        <div style="width: 16px; height: 16px">
+          <span x-show="item.icon" x-text="'[' + item.icon + ']'"></span>
+        </div>
+
+        <!-- 标签 -->
+        <span x-text="item.label" style="flex: 1"></span>
+
+        <!-- 快捷键 -->
+        <span x-show="item.shortcut" x-text="item.shortcut" style="font-size: 12px; color: #999"></span>
+      </div>
+    </div>
+  </template>
+</div>
+
+<!-- 覆盖层 -->
+<div
+  x-data="{ 
+       menuVisible: false,
+       init() {
+         this.$watch('$store.contextMenu.visible', value => this.menuVisible = value)
+       }
+     }"
+  x-show="menuVisible"
+  style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 9998; background: transparent"
+  @click="$store.contextMenu.hide()"
+></div>
+
+<script>
+  // Firefox兼容性调试版本
+  (function () {
+    "use strict";
+
+    // 显示调试信息
+    function showDebug() {
+      var debugEl = document.getElementById("context-menu-debug");
+      if (debugEl) {
+        debugEl.style.display = "block";
+        setTimeout(function () {
+          debugEl.style.display = "none";
+        }, 5000);
+      }
+    }
+
+    function updateDebugStatus(type, status) {
+      var el = document.getElementById(type + "-status");
+      if (el) {
+        el.textContent = status;
+        el.style.color = status.includes("成功") || status.includes("已找到") ? "#4ade80" : "#f87171";
+      }
+    }
+
+    function initFirefoxContextMenu() {
+      console.log("Firefox右键菜单初始化开始");
+
+      // 检查Alpine.js
+      if (typeof window.Alpine !== "undefined") {
+        updateDebugStatus("alpine", "已加载");
+        console.log("Alpine.js已检测到");
+      } else {
+        updateDebugStatus("alpine", "未加载");
+        console.log("Alpine.js未检测到，等待加载...");
+        setTimeout(initFirefoxContextMenu, 200);
+        return;
+      }
+
+      // 添加右键事件监听
+      document.addEventListener("contextmenu", function (event) {
+        console.log("右键事件触发", event);
+        updateDebugStatus("contextmenu", "已触发");
+        showDebug();
+
+        try {
+          // 查找菜单元素
+          var menuElement = document.querySelector('[x-data*="contextMenu"]');
+          if (menuElement) {
+            updateDebugStatus("menu-element", "已找到");
+            console.log("菜单元素已找到", menuElement);
+
+            // 尝试获取Alpine数据
+            var menuData = null;
+
+            // 尝试多种方式获取数据
+            if (window.Alpine && window.Alpine.$data) {
+              try {
+                menuData = window.Alpine.$data(menuElement);
+                updateDebugStatus("menu-data", "方法1成功");
+              } catch (e) {
+                console.log("方法1失败:", e);
+              }
+            }
+
+            if (!menuData && menuElement._x_dataStack && menuElement._x_dataStack[0]) {
+              menuData = menuElement._x_dataStack[0];
+              updateDebugStatus("menu-data", "方法2成功");
+            }
+
+            if (!menuData && menuElement.__x && menuElement.__x.$data) {
+              menuData = menuElement.__x.$data;
+              updateDebugStatus("menu-data", "方法3成功");
+            }
+
+            if (menuData) {
+              console.log("菜单数据已获取", menuData);
+
+              // 创建简单的测试菜单
+              var testItems = [
+                {
+                  label: "测试菜单项",
+                  icon: "test",
+                  action: function () {
+                    alert("Firefox右键菜单工作正常！");
+                  },
+                },
+                { separator: true },
+                {
+                  label: "刷新页面",
+                  icon: "refresh",
+                  action: function () {
+                    window.location.reload();
+                  },
+                },
+              ];
+
+              if (typeof menuData.show === "function") {
+                menuData.show(event, testItems);
+                updateDebugStatus("menu-data", "显示成功");
+              } else {
+                updateDebugStatus("menu-data", "show方法缺失");
+                console.error("show方法不存在", menuData);
+              }
+            } else {
+              updateDebugStatus("menu-data", "获取失败");
+              console.error("无法获取菜单数据");
+            }
+          } else {
+            updateDebugStatus("menu-element", "未找到");
+            console.error("菜单元素未找到");
+          }
+        } catch (e) {
+          console.error("右键菜单处理失败:", e);
+          updateDebugStatus("menu-data", "处理异常: " + e.message);
+        }
+      });
+
+      console.log("Firefox右键菜单初始化完成");
+    }
+
+    // 等待DOM和Alpine.js加载
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(initFirefoxContextMenu, 100);
+      });
+    } else {
+      setTimeout(initFirefoxContextMenu, 100);
+    }
+  })();
+</script>

@@ -8,6 +8,7 @@ import upvote from "./alpine-data/upvote";
 import share from "./alpine-data/share";
 import uiPermission from "./alpine-data/ui-permission";
 import { codeBlockEnhancer } from "./alpine-data/code-block-enhancer";
+import contextMenu from "./alpine-data/context-menu";
 
 // 全局变量声明
 window.Alpine = Alpine;
@@ -28,6 +29,7 @@ Alpine.data("upvote", upvote);
 Alpine.data("share", share);
 // @ts-ignore
 Alpine.data("uiPermission", uiPermission);
+Alpine.data("contextMenu", contextMenu);
 
 // 延迟启动Alpine.js确保所有准备工作完成
 setTimeout(() => {
@@ -145,3 +147,16 @@ window.initCodeBlockEnhancer = function () {
     window.codeBlockEnhancer.autoEnhanceCodeBlocks();
   }
 };
+
+// 导出main对象供全局使用
+const main = {
+  initColorScheme,
+  setColorScheme,
+  generateToc,
+  currentColorScheme,
+};
+
+// 将main对象暴露到全局
+(window as any).main = main;
+
+export default main;
