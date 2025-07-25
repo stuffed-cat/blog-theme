@@ -282,6 +282,36 @@ html {
   }
 }
 
+#content {
+
+  article h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 1rem;
+    margin-left: 0;
+    font-size: revert !important;
+    font-weight: revert !important;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      transition: background 0.3s;
+    }
+
+    .dark &::after {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+    }
+  }
+}
+
 .markdown-body {
   background-color: transparent !important;
   line-height: 1.8;
@@ -478,7 +508,8 @@ article, .post-content, .page-content, #content {
     
     h1, h2, h3, h4, h5, h6 {
       position: relative;
-      
+      font-size: revert !important;
+      font-weight: revert !important;
       &::before {
         content: '';
         position: absolute;
