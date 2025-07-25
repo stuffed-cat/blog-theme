@@ -169,14 +169,12 @@ function getI18nText(key: string, fallback: string): string {
     "jsModule.contextMenu.forward": "前进",
     "jsModule.contextMenu.searchGoogle": "在Google中搜索",
     "jsModule.contextMenu.translate": "翻译",
-    "jsModule.contextMenu.devTools": "开发者工具",
     "jsModule.contextMenu.print": "打印",
     "jsModule.contextMenu.fullscreen": "切换全屏",
     "jsModule.contextMenu.scrollToTop": "回到顶部",
     "jsModule.contextMenu.scrollToBottom": "滚动到底部",
     "jsModule.contextMenu.share": "分享页面",
     "jsModule.contextMenu.bookmark": "收藏",
-    "jsModule.contextMenu.viewSource": "查看源代码",
     "jsModule.contextMenu.saveImage": "保存图片",
     "jsModule.contextMenu.copyImageUrl": "复制图片链接",
     "jsModule.contextMenu.openImageNewTab": "在新标签页中打开图片",
@@ -278,19 +276,6 @@ export const createTranslateMenuItem = (selectedText: string): ContextMenuItem =
   },
 });
 
-export const createDevToolsMenuItem = (): ContextMenuItem => ({
-  label: getI18nText("jsModule.contextMenu.devTools", "Developer Tools"),
-  icon: "code",
-  shortcut: "F12",
-  action: () => {
-    // 尝试打开开发者工具
-    if (typeof window !== "undefined") {
-      // 这个方法在某些环境下可能有效
-      console.log("开发者工具快捷键：F12");
-    }
-  },
-});
-
 export const createPrintMenuItem = (): ContextMenuItem => ({
   label: getI18nText("jsModule.contextMenu.print", "Print"),
   icon: "printer",
@@ -352,15 +337,6 @@ export const createBookmarkMenuItem = (): ContextMenuItem => ({
   action: () => {
     // 提示用户使用快捷键添加书签
     showToast("请使用 Ctrl+D 添加书签");
-  },
-});
-
-export const createViewSourceMenuItem = (): ContextMenuItem => ({
-  label: getI18nText("jsModule.contextMenu.viewSource", "View Source"),
-  icon: "file-text",
-  shortcut: "Ctrl+U",
-  action: () => {
-    window.open(`view-source:${window.location.href}`, "_blank");
   },
 });
 
@@ -513,19 +489,6 @@ export function initGlobalContextMenu() {
       contextMenuItems.push(createShareMenuItem());
       contextMenuItems.push(createBookmarkMenuItem());
       contextMenuItems.push(createPrintMenuItem());
-
-      // 开发者工具分组（在开发环境或localhost显示）
-      if (
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1" ||
-        window.location.protocol === "file:" ||
-        document.querySelector('script[src*="vite"]') ||
-        document.querySelector("script[data-vite-dev-id]")
-      ) {
-        contextMenuItems.push(createSeparatorMenuItem());
-        contextMenuItems.push(createViewSourceMenuItem());
-        contextMenuItems.push(createDevToolsMenuItem());
-      }
 
       // 显示右键菜单
       const contextMenuElement = document.getElementById("global-context-menu");
