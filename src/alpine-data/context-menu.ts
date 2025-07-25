@@ -16,6 +16,7 @@ interface ContextMenuData {
   hide: () => void;
   handleItemClick: (item: ContextMenuItem) => void;
   getMenuPosition: (event: MouseEvent) => { x: number; y: number };
+  cleanupEventListeners: () => void;
 }
 
 export default function contextMenu(): ContextMenuData {
@@ -28,6 +29,10 @@ export default function contextMenu(): ContextMenuData {
     show(event: MouseEvent, items: ContextMenuItem[]) {
       try {
         event.preventDefault();
+
+        // 先清理之前的监听器
+        this.cleanupEventListeners();
+
         const position = this.getMenuPosition(event);
         this.x = position.x;
         this.y = position.y;
@@ -37,22 +42,32 @@ export default function contextMenu(): ContextMenuData {
         // 延迟添加事件监听器，确保在下一个事件循环中执行
         const self = this;
         setTimeout(function () {
-          const hideHandler = function () {
+          const hideHandler = function (e: Event) {
+            // 防止在菜单本身上点击时关闭
+            if (e.target && (e.target as Element).closest(".context-menu")) {
+              return;
+            }
             self.hide();
           };
 
-          // 兼容性更好的事件添加方式
-          if (document.addEventListener) {
-            document.addEventListener("click", hideHandler, { once: true });
-            document.addEventListener("contextmenu", hideHandler, { once: true });
-          } else if ((document as any).attachEvent) {
-            // IE兼容性
-            (document as any).attachEvent("onclick", hideHandler);
-            (document as any).attachEvent("oncontextmenu", hideHandler);
-          }
-
           // 存储引用以便后续清理
           (self as any)._hideHandler = hideHandler;
+          (self as any)._isEventListenerAttached = true;
+
+          // 添加事件监听器
+          if (document.addEventListener) {
+            document.addEventListener("click", hideHandler, { once: true, passive: true });
+            document.addEventListener("contextmenu", hideHandler, { once: true, passive: true });
+            document.addEventListener(
+              "keydown",
+              function (e: KeyboardEvent) {
+                if (e.key === "Escape") {
+                  self.hide();
+                }
+              },
+              { once: true, passive: true },
+            );
+          }
         }, 0);
       } catch (e) {
         console.warn("Context menu show failed:", e);
@@ -63,22 +78,28 @@ export default function contextMenu(): ContextMenuData {
       try {
         this.visible = false;
         this.items = [];
+        this.cleanupEventListeners();
+      } catch (e) {
+        console.warn("Context menu hide failed:", e);
+      }
+    },
 
+    cleanupEventListeners() {
+      try {
         // 清理事件监听器
         const hideHandler = (this as any)._hideHandler;
-        if (hideHandler) {
+        const isAttached = (this as any)._isEventListenerAttached;
+
+        if (hideHandler && isAttached) {
           if (document.removeEventListener) {
             document.removeEventListener("click", hideHandler);
             document.removeEventListener("contextmenu", hideHandler);
-          } else if ((document as any).detachEvent) {
-            // IE兼容性
-            (document as any).detachEvent("onclick", hideHandler);
-            (document as any).detachEvent("oncontextmenu", hideHandler);
           }
           delete (this as any)._hideHandler;
+          delete (this as any)._isEventListenerAttached;
         }
       } catch (e) {
-        console.warn("Context menu hide failed:", e);
+        console.warn("Cleanup event listeners failed:", e);
       }
     },
 
@@ -224,3 +245,184 @@ export const createForwardMenuItem = (): ContextMenuItem => ({
     window.history.forward();
   },
 });
+
+// 全局右键菜单初始化
+let isContextMenuInitialized = false;
+
+export function initGlobalContextMenu() {
+  if (isContextMenuInitialized) {
+    return;
+  }
+
+  // 检查Alpine.js是否可用
+  if (typeof window.Alpine === "undefined") {
+    setTimeout(initGlobalContextMenu, 100);
+    return;
+  }
+
+  console.log("Context menu initialization started");
+
+  // 为整个文档添加右键菜单
+  document.addEventListener("contextmenu", function (event) {
+    try {
+      // 检查是否在特定元素上右键
+      const target = event.target as HTMLElement;
+
+      // 基础菜单项
+      const contextMenuItems: ContextMenuItem[] = [];
+
+      // 如果右键在链接上
+      if (target.tagName === "A" && (target as HTMLAnchorElement).href) {
+        const link = target as HTMLAnchorElement;
+        contextMenuItems.push({
+          label: getI18nText("jsModule.contextMenu.openLink", "Open Link"),
+          icon: "external-link",
+          action: function () {
+            window.open(link.href, "_blank", "noopener,noreferrer");
+          },
+        });
+        contextMenuItems.push({
+          label: getI18nText("jsModule.contextMenu.copyLink", "Copy Link"),
+          icon: "link",
+          action: function () {
+            safeCopyText(link.href);
+          },
+        });
+        contextMenuItems.push(createSeparatorMenuItem());
+      }
+
+      // 如果有选中文本
+      const selectedText = getSelectedText();
+      if (selectedText) {
+        contextMenuItems.push(createCopyMenuItem(selectedText));
+        contextMenuItems.push(createSeparatorMenuItem());
+      }
+
+      // 通用菜单项
+      contextMenuItems.push(createSelectAllMenuItem());
+      contextMenuItems.push(createSeparatorMenuItem());
+      contextMenuItems.push(createBackMenuItem());
+      contextMenuItems.push(createForwardMenuItem());
+      contextMenuItems.push(createSeparatorMenuItem());
+      contextMenuItems.push(createRefreshMenuItem());
+
+      // 显示右键菜单
+      const contextMenuElement = document.getElementById("global-context-menu");
+      if (contextMenuElement) {
+        try {
+          const contextMenuData = window.Alpine.$data(contextMenuElement) as ContextMenuData;
+          if (contextMenuData && typeof contextMenuData.show === "function") {
+            contextMenuData.show(event, contextMenuItems);
+            console.log("Context menu shown successfully");
+          } else {
+            console.warn("Could not access context menu data");
+          }
+        } catch (e) {
+          console.warn("Context menu show failed:", e);
+        }
+      } else {
+        console.warn("Context menu element not found");
+      }
+    } catch (e) {
+      console.warn("Context menu handler failed:", e);
+    }
+  });
+
+  isContextMenuInitialized = true;
+  console.log("Context menu initialization completed");
+}
+
+// 安全的复制文本函数
+function safeCopyText(text: string): Promise<void> {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    } else {
+      // 备用方法：使用老式的复制方法
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      textArea.style.top = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+      return Promise.resolve();
+    }
+  } catch (e) {
+    console.warn("Copy failed:", e);
+    return Promise.reject(e);
+  }
+}
+
+// 安全的获取选中文本
+function getSelectedText(): string {
+  try {
+    const selection = window.getSelection();
+    return selection ? selection.toString().trim() : "";
+  } catch (e) {
+    return "";
+  }
+}
+
+// 自动初始化
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(initGlobalContextMenu, 100);
+  });
+} else {
+  setTimeout(initGlobalContextMenu, 100);
+}
+
+// 备用：使用window.onload
+if (window.addEventListener) {
+  window.addEventListener("load", function () {
+    setTimeout(initGlobalContextMenu, 200);
+  });
+}
+
+// 页面卸载时清理
+window.addEventListener("beforeunload", function () {
+  try {
+    const contextMenuElement = document.getElementById("global-context-menu");
+    if (contextMenuElement) {
+      const contextMenuData = window.Alpine?.$data(contextMenuElement) as ContextMenuData;
+      if (contextMenuData && typeof contextMenuData.cleanupEventListeners === "function") {
+        contextMenuData.cleanupEventListeners();
+      }
+    }
+  } catch (e) {
+    console.warn("Cleanup before unload failed:", e);
+  }
+});
+
+// 周期性健康检查，确保右键菜单功能正常
+let healthCheckInterval: number | null = null;
+
+function startHealthCheck() {
+  if (healthCheckInterval) {
+    clearInterval(healthCheckInterval);
+  }
+
+  healthCheckInterval = window.setInterval(() => {
+    try {
+      const contextMenuElement = document.getElementById("global-context-menu");
+      if (!contextMenuElement || !window.Alpine?.$data(contextMenuElement)) {
+        console.warn("Context menu health check failed, reinitializing...");
+        isContextMenuInitialized = false;
+        initGlobalContextMenu();
+      }
+    } catch (e) {
+      console.warn("Health check error:", e);
+      isContextMenuInitialized = false;
+      initGlobalContextMenu();
+    }
+  }, 30000); // 每30秒检查一次
+}
+
+// 在初始化后启动健康检查
+export function startContextMenuHealthCheck() {
+  setTimeout(startHealthCheck, 5000); // 5秒后开始健康检查
+}

@@ -8,7 +8,7 @@ import upvote from "./alpine-data/upvote";
 import share from "./alpine-data/share";
 import uiPermission from "./alpine-data/ui-permission";
 import { codeBlockEnhancer } from "./alpine-data/code-block-enhancer";
-import contextMenu from "./alpine-data/context-menu";
+import contextMenu, { initGlobalContextMenu, startContextMenuHealthCheck } from "./alpine-data/context-menu";
 
 // 全局变量声明
 window.Alpine = Alpine;
@@ -34,6 +34,10 @@ Alpine.data("contextMenu", contextMenu);
 // 延迟启动Alpine.js确保所有准备工作完成
 setTimeout(() => {
   Alpine.start();
+  // 初始化全局右键菜单
+  initGlobalContextMenu();
+  // 启动健康检查
+  startContextMenuHealthCheck();
 }, 0);
 
 function initScrollHintHide() {
