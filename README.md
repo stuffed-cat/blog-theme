@@ -15,7 +15,7 @@ Forkd Halo 2.0 Earth 主题
 
 ## 插件支持
 
-Earth 主题支持以下 Halo 插件：
+Next Caat Theme for Halo 2.0 主题支持以下 Halo 插件：
 
 - 友情链接（/links）：<https://halo.run/store/apps/app-hfbQg>
 - 友链自助提交（/links）：<https://www.halo.run/store/apps/app-glejqzwk>
@@ -56,7 +56,7 @@ function helloWorld() {
 ## 开发
 
 ```bash
-git clone git@github.com:halo-dev/next-cat-theme.git ~/halo2-dev/themes/next-cat-theme
+git clone https://code-dev.online/root/theme/release/ ~/halo2-dev/themes/next-cat-theme
 ```
 
 ```bash
