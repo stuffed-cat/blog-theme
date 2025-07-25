@@ -2,8 +2,13 @@
 <div
   x-data="contextMenu()"
   x-show="visible"
-  x-transition.origin.top.left
-  class="context-menu"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0 transform scale-95 translate-y-2"
+  x-transition:enter-end="opacity-100 transform scale-100 translate-y-0"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100 transform scale-100 translate-y-0"
+  x-transition:leave-end="opacity-0 transform scale-95 translate-y-2"
+  class="context-menu context-menu-icons context-menu-enhanced-icons"
   x-bind:style="'left: ' + x + 'px; top: ' + y + 'px;'"
   @click.stop
   id="global-context-menu"
@@ -19,6 +24,8 @@
         class="context-menu-item"
         x-bind:class="{ 'disabled': item.disabled }"
         @click="handleItemClick(item)"
+        @mouseenter="$el.style.transform = 'translateX(2px)'"
+        @mouseleave="$el.style.transform = 'translateX(0)'"
       >
         <!-- 图标 -->
         <div class="context-menu-icon" x-show="item.icon">
@@ -44,6 +51,12 @@
        }
      }"
   x-show="contextMenu && contextMenu.visible"
+  x-transition:enter="transition ease-out duration-200"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-150"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
   class="context-menu-overlay"
   @click="if(contextMenu) contextMenu.hide()"
 ></div>

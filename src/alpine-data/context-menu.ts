@@ -117,8 +117,8 @@ export default function contextMenu(): ContextMenuData {
 
     getMenuPosition(event: MouseEvent): { x: number; y: number } {
       try {
-        const menuWidth = 240; // 预估菜单宽度
-        const menuHeight = Math.max(this.items.length * 36 + 16, 100); // 预估菜单高度
+        const menuWidth = 280; // 更新的菜单宽度
+        const menuHeight = Math.max(this.items.length * 44 + 24, 120); // 更新的菜单高度
 
         let x = event.clientX || 0;
         let y = event.clientY || 0;
@@ -160,13 +160,26 @@ function getI18nText(key: string, fallback: string): string {
 
   // 备用的静态翻译表
   const translations: Record<string, string> = {
-    "jsModule.contextMenu.copy": "Copy",
-    "jsModule.contextMenu.selectAll": "Select All",
-    "jsModule.contextMenu.openLink": "Open Link",
-    "jsModule.contextMenu.copyLink": "Copy Link",
-    "jsModule.contextMenu.refresh": "Refresh",
-    "jsModule.contextMenu.back": "Back",
-    "jsModule.contextMenu.forward": "Forward",
+    "jsModule.contextMenu.copy": "复制",
+    "jsModule.contextMenu.selectAll": "全选",
+    "jsModule.contextMenu.openLink": "打开链接",
+    "jsModule.contextMenu.copyLink": "复制链接",
+    "jsModule.contextMenu.refresh": "刷新",
+    "jsModule.contextMenu.back": "后退",
+    "jsModule.contextMenu.forward": "前进",
+    "jsModule.contextMenu.searchGoogle": "在Google中搜索",
+    "jsModule.contextMenu.translate": "翻译",
+    "jsModule.contextMenu.devTools": "开发者工具",
+    "jsModule.contextMenu.print": "打印",
+    "jsModule.contextMenu.fullscreen": "切换全屏",
+    "jsModule.contextMenu.scrollToTop": "回到顶部",
+    "jsModule.contextMenu.scrollToBottom": "滚动到底部",
+    "jsModule.contextMenu.share": "分享页面",
+    "jsModule.contextMenu.bookmark": "收藏",
+    "jsModule.contextMenu.viewSource": "查看源代码",
+    "jsModule.contextMenu.saveImage": "保存图片",
+    "jsModule.contextMenu.copyImageUrl": "复制图片链接",
+    "jsModule.contextMenu.openImageNewTab": "在新标签页中打开图片",
   };
   return translations[key] || fallback;
 }
@@ -246,6 +259,140 @@ export const createForwardMenuItem = (): ContextMenuItem => ({
   },
 });
 
+// 新增的菜单项工厂函数
+export const createSearchMenuItem = (selectedText: string): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.searchGoogle", "Search on Google"),
+  icon: "search",
+  action: () => {
+    const query = encodeURIComponent(selectedText);
+    window.open(`https://www.google.com/search?q=${query}`, "_blank", "noopener,noreferrer");
+  },
+});
+
+export const createTranslateMenuItem = (selectedText: string): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.translate", "Translate"),
+  icon: "translate",
+  action: () => {
+    const query = encodeURIComponent(selectedText);
+    window.open(`https://translate.google.com/?text=${query}`, "_blank", "noopener,noreferrer");
+  },
+});
+
+export const createDevToolsMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.devTools", "Developer Tools"),
+  icon: "code",
+  shortcut: "F12",
+  action: () => {
+    // 尝试打开开发者工具
+    if (typeof window !== "undefined") {
+      // 这个方法在某些环境下可能有效
+      console.log("开发者工具快捷键：F12");
+    }
+  },
+});
+
+export const createPrintMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.print", "Print"),
+  icon: "printer",
+  shortcut: "Ctrl+P",
+  action: () => {
+    window.print();
+  },
+});
+
+export const createFullscreenMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.fullscreen", "Toggle Fullscreen"),
+  icon: "fullscreen",
+  shortcut: "F11",
+  action: () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  },
+});
+
+export const createScrollToTopMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.scrollToTop", "Scroll to Top"),
+  icon: "arrow-up",
+  action: () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+});
+
+export const createScrollToBottomMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.scrollToBottom", "Scroll to Bottom"),
+  icon: "arrow-down",
+  action: () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  },
+});
+
+export const createShareMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.share", "Share Page"),
+  icon: "share",
+  action: () => {
+    if (navigator.share) {
+      navigator.share({
+        title: document.title,
+        url: window.location.href,
+      });
+    } else {
+      safeCopyText(window.location.href);
+      showToast("页面链接已复制到剪贴板");
+    }
+  },
+});
+
+export const createBookmarkMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.bookmark", "Bookmark"),
+  icon: "bookmark",
+  shortcut: "Ctrl+D",
+  action: () => {
+    // 提示用户使用快捷键添加书签
+    showToast("请使用 Ctrl+D 添加书签");
+  },
+});
+
+export const createViewSourceMenuItem = (): ContextMenuItem => ({
+  label: getI18nText("jsModule.contextMenu.viewSource", "View Source"),
+  icon: "file-text",
+  shortcut: "Ctrl+U",
+  action: () => {
+    window.open(`view-source:${window.location.href}`, "_blank");
+  },
+});
+
+// 简单的Toast通知函数
+function showToast(message: string) {
+  const toast = document.createElement("div");
+  toast.className = "context-menu-toast";
+  toast.textContent = message;
+  toast.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 10000;
+    backdrop-filter: blur(8px);
+    animation: toastSlideIn 0.3s ease-out;
+  `;
+
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.animation = "toastSlideOut 0.3s ease-in";
+    setTimeout(() => {
+      document.body.removeChild(toast);
+    }, 300);
+  }, 2000);
+}
+
 // 全局右键菜单初始化
 let isContextMenuInitialized = false;
 
@@ -293,18 +440,92 @@ export function initGlobalContextMenu() {
 
       // 如果有选中文本
       const selectedText = getSelectedText();
-      if (selectedText) {
-        contextMenuItems.push(createCopyMenuItem(selectedText));
+      if (selectedText && selectedText.length > 0) {
+        // 限制显示的文本长度
+        const displayText = selectedText.length > 20 ? selectedText.substring(0, 20) + "..." : selectedText;
+
+        contextMenuItems.push({
+          label: `复制 "${displayText}"`,
+          icon: "copy",
+          action: function () {
+            safeCopyText(selectedText);
+            showToast("文本已复制到剪贴板");
+          },
+        });
+
+        // 搜索功能
+        contextMenuItems.push(createSearchMenuItem(selectedText));
+
+        // 翻译功能
+        contextMenuItems.push(createTranslateMenuItem(selectedText));
+
+        contextMenuItems.push(createSeparatorMenuItem());
+      }
+
+      // 检查是否在图片上右键
+      if (target.tagName === "IMG") {
+        const img = target as HTMLImageElement;
+        contextMenuItems.push({
+          label: getI18nText("jsModule.contextMenu.saveImage", "Save Image"),
+          icon: "download",
+          action: function () {
+            const link = document.createElement("a");
+            link.href = img.src;
+            link.download = img.alt || "image";
+            link.click();
+          },
+        });
+        contextMenuItems.push({
+          label: getI18nText("jsModule.contextMenu.copyImageUrl", "Copy Image URL"),
+          icon: "link",
+          action: function () {
+            safeCopyText(img.src);
+            showToast("图片链接已复制");
+          },
+        });
+        contextMenuItems.push({
+          label: getI18nText("jsModule.contextMenu.openImageNewTab", "Open Image in New Tab"),
+          icon: "external-link",
+          action: function () {
+            window.open(img.src, "_blank", "noopener,noreferrer");
+          },
+        });
         contextMenuItems.push(createSeparatorMenuItem());
       }
 
       // 通用菜单项
       contextMenuItems.push(createSelectAllMenuItem());
+
+      // 页面操作分组
+      contextMenuItems.push(createSeparatorMenuItem());
+      contextMenuItems.push(createScrollToTopMenuItem());
+      contextMenuItems.push(createScrollToBottomMenuItem());
+      contextMenuItems.push(createFullscreenMenuItem());
+
+      // 浏览器操作分组
       contextMenuItems.push(createSeparatorMenuItem());
       contextMenuItems.push(createBackMenuItem());
       contextMenuItems.push(createForwardMenuItem());
-      contextMenuItems.push(createSeparatorMenuItem());
       contextMenuItems.push(createRefreshMenuItem());
+
+      // 工具分组
+      contextMenuItems.push(createSeparatorMenuItem());
+      contextMenuItems.push(createShareMenuItem());
+      contextMenuItems.push(createBookmarkMenuItem());
+      contextMenuItems.push(createPrintMenuItem());
+
+      // 开发者工具分组（在开发环境或localhost显示）
+      if (
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.protocol === "file:" ||
+        document.querySelector('script[src*="vite"]') ||
+        document.querySelector("script[data-vite-dev-id]")
+      ) {
+        contextMenuItems.push(createSeparatorMenuItem());
+        contextMenuItems.push(createViewSourceMenuItem());
+        contextMenuItems.push(createDevToolsMenuItem());
+      }
 
       // 显示右键菜单
       const contextMenuElement = document.getElementById("global-context-menu");
