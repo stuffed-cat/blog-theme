@@ -2,7 +2,7 @@
   <div
     th:if="${theme.config.layout.header_widget != 'none'} and ${isHome}"
     class="hero-section relative overflow-hidden bg-cover bg-center bg-no-repeat"
-    style="z-index: 1;"
+    style="z-index: 1"
     th:styleappend="${theme.config.layout.header_background_type == 'image' ? 'background-image: url(' + theme.config.layout.header_background_image + ');' : 'background: ' + theme.config.layout.header_background + ';'}"
     th:classappend="${theme.config.layout.header_widget == 'site_title' ? 'h-screen' : ''}"
   >
@@ -73,7 +73,7 @@
           </div>
 
           <!-- 滚动提示 -->
-          <div class="absolute bottom-8 left-1/2 -translate-x-1/2 transform animate-bounce">
+          <div class="absolute bottom-8 left-1/2 -translate-x-1/2 transform animate-bounce-gentle">
             <div class="flex flex-col items-center text-white/80">
               <span class="mb-2 text-sm">向下滚动</span>
               <div class="flex h-10 w-6 justify-center rounded-full border-2 border-white/50">

@@ -135,52 +135,126 @@
 
 /* 应用动画的工具类 */
 .animate-page-load {
-  animation: pageLoad 0.8s ease-out;
+  animation: pageLoad 1.2s ease-out;
 }
 
 .animate-card-appear {
-  animation: cardAppear 0.6s ease-out;
+  animation: cardAppear 0.8s ease-out;
 }
 
 .animate-typewriter {
-  animation: typewriter 3s steps(20) 1s both;
+  animation: typewriter 4s steps(20) 1s both;
 }
 
 .animate-blink {
-  animation: blink 1s infinite;
+  animation: blink 1.5s infinite;
 }
 
 .animate-float-particle {
-  animation: floatParticle 4s ease-in-out infinite;
+  animation: floatParticle 6s ease-in-out infinite;
 }
 
 .animate-wave {
-  animation: wave 2s linear infinite;
+  animation: wave 3s linear infinite;
 }
 
 .animate-glow-pulse {
-  animation: glowPulse 2s ease-in-out infinite;
+  animation: glowPulse 3s ease-in-out infinite;
 }
 
 .animate-gradient-shift {
-  animation: gradientShift 3s ease infinite;
+  animation: gradientShift 4s ease infinite;
   background-size: 400% 400%;
 }
 
 .animate-rotate {
-  animation: rotate 2s linear infinite;
+  animation: rotate 3s linear infinite;
 }
 
 .animate-heartbeat {
-  animation: heartbeat 1.5s ease-in-out infinite;
+  animation: heartbeat 2s ease-in-out infinite;
 }
 
 .animate-swing {
-  animation: swing 2s ease-in-out infinite;
+  animation: swing 2.5s ease-in-out infinite;
 }
 
 .animate-breathe {
-  animation: breathe 3s ease-in-out infinite;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* 滚动相关动画优化 */
+/* ==========================================*/
+
+/* 向下滚动鼠标动画优化 */
+.animate-bounce {
+  animation: bounce 2s infinite; // 增加bounce动画时长
+}
+
+/* 自定义更缓慢的bounce动画 */
+@keyframes bounce-gentle {
+  0%, 20%, 53%, 80%, 100% {
+    animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+    transform: translate3d(0,0,0);
+  }
+  40%, 43% {
+    animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+    transform: translate3d(0, -15px, 0);
+  }
+  70% {
+    animation-timing-function: cubic-bezier(0.755, 0.050, 0.855, 0.060);
+    transform: translate3d(0, -8px, 0);
+  }
+  90% {
+    transform: translate3d(0,-2px,0);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 3s ease-in-out infinite;
+}
+
+/* 回到顶部按钮优化 */
+#btn-scroll-to-top {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* 移动设备上的滚动动画优化 */
+@media (max-width: 768px) {
+  .animate-bounce {
+    animation-duration: 2.5s !important; // 移动设备上更缓慢的bounce
+  }
+  
+  .animate-bounce-gentle {
+    animation-duration: 3.5s !important; // 移动设备上更缓慢的gentle bounce
+  }
+  
+  #btn-scroll-to-top {
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  // 脉冲动画也稍微放慢
+  .animate-pulse {
+    animation-duration: 2.5s !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .animate-bounce {
+    animation-duration: 3s !important; // 小屏幕上更缓慢
+  }
+  
+  .animate-bounce-gentle {
+    animation-duration: 4s !important; // 小屏幕上更缓慢
+  }
+  
+  #btn-scroll-to-top {
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+  
+  .animate-pulse {
+    animation-duration: 3s !important;
+  }
 }
 
 /* 悬浮效果增强 */
@@ -331,13 +405,102 @@
 
 /* 响应式动画控制 */
 @media (max-width: 768px) {
-  .animate-card-appear,
+  .animate-card-appear {
+    animation-duration: 0.6s; // 增加卡片出现动画时长
+  }
+  
   .animate-page-load {
-    animation-duration: 0.3s;
+    animation-duration: 0.8s; // 增加页面加载动画时长
   }
   
   .hover-lift:hover {
-    transform: none;
+    transform: none; // 移动设备禁用悬浮效果
+  }
+  
+  // 为移动设备优化的更慢动画频率
+  .animate-float-particle {
+    animation-duration: 8s; // 增加粒子浮动时间
+  }
+  
+  .animate-wave {
+    animation-duration: 4s; // 增加波浪动画时间
+  }
+  
+  .animate-glow-pulse {
+    animation-duration: 3.5s; // 增加发光脉冲时间
+  }
+  
+  .animate-rotate {
+    animation-duration: 4s; // 增加旋转动画时间
+  }
+  
+  .animate-heartbeat {
+    animation-duration: 2.5s; // 增加心跳动画时间
+  }
+  
+  .animate-swing {
+    animation-duration: 3s; // 增加摇摆动画时间
+  }
+  
+  .animate-breathe {
+    animation-duration: 5s; // 增加呼吸动画时间
+  }
+}
+
+/* 超小屏幕设备优化 (手机竖屏) */
+@media (max-width: 480px) {
+  // 使用更慢的动画以提供更舒适的体验
+  .animate-card-appear {
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+  }
+  
+  .animate-page-load {
+    animation-duration: 0.7s;
+    animation-timing-function: ease-out;
+  }
+  
+  // 进一步放慢复杂动画
+  .animate-float-particle {
+    animation-duration: 10s; // 超小屏幕上更慢的粒子动画
+    animation-iteration-count: 3; // 限制循环次数
+  }
+  
+  .animate-glow-pulse {
+    animation-duration: 4s; // 更慢的发光效果
+    animation-iteration-count: 3; // 限制循环次数
+  }
+  
+  // 减少3D变换效果
+  .transform-3d,
+  .rotate-3d-x,
+  .rotate-3d-y {
+    transform: none !important;
+  }
+}
+
+/* 中等屏幕设备优化 (平板) */
+@media (min-width: 481px) and (max-width: 768px) {
+  // 平板设备的中等动画设置
+  .animate-float-particle {
+    animation-duration: 7s;
+  }
+  
+  .animate-wave {
+    animation-duration: 3.5s;
+  }
+  
+  .animate-glow-pulse {
+    animation-duration: 3s;
+  }
+}
+
+/* 横屏模式优化 */
+@media (max-width: 768px) and (orientation: landscape) {
+  // 横屏模式下的动画优化
+  .animate-card-appear,
+  .animate-page-load {
+    animation-duration: 0.6s;
   }
 }
 

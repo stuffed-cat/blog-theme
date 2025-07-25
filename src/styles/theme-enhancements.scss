@@ -260,10 +260,50 @@ body {
     }
   }
   
-  // 减少动画效果以提升性能
-  * {
-    animation-duration: 0.1s !important;
-    transition-duration: 0.1s !important;
+  // 适度减少动画效果以提升性能，针对性调整而不影响滚动动画
+  .animate-page-load,
+  .animate-card-appear {
+    animation-duration: 0.8s !important;
+  }
+  
+  // 保持快速的交互响应，不影响滚动和按钮
+  button,
+  .btn,
+  #btn-scroll-to-top {
+    transition-duration: 0.3s !important;
+  }
+  
+  // 针对特定动画进行优化，使用更慢的速度
+  .animate-float-particle {
+    animation-duration: 8s !important; // 粒子浮动动画更慢更自然
+  }
+  
+  .animate-wave {
+    animation-duration: 4s !important; // 波浪动画更慢
+  }
+  
+  .animate-glow-pulse {
+    animation-duration: 3.5s !important; // 发光脉冲更慢
+  }
+  
+  .animate-gradient-shift {
+    animation-duration: 5s !important; // 渐变移动更慢
+  }
+  
+  .animate-rotate {
+    animation-duration: 4s !important; // 旋转动画更慢
+  }
+  
+  .animate-heartbeat {
+    animation-duration: 2.5s !important; // 心跳动画更慢
+  }
+  
+  .animate-swing {
+    animation-duration: 3s !important; // 摇摆动画更慢
+  }
+  
+  .animate-breathe {
+    animation-duration: 5s !important; // 呼吸动画更慢更自然
   }
 }
 
