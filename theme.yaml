@@ -2,18 +2,14 @@ apiVersion: theme.halo.run/v1alpha1
 kind: Theme
 metadata:
   name: next-cat-theme
-  annotations:
-    # Add supports for Halo App Store
-    # https://halo.run/store/apps/app-KgWqR
-    "store.halo.run/app-id": "app-KgWqR"
 spec:
-  displayName: NEXT Cat Theme - 美化版
+  displayName: Next Cat Theme for Halo 2.0
   author:
     name: Halo & 美化增强
     website: https://www.halo.run
   description: 这是一个经过美化增强的 hanxi-cat 博客主题，具有现代化的视觉效果和丰富的交互动画
   logo: https://www.halo.run/logo
-  homepage: https://www.halo.run/store/apps/app-KgWqR
+  homepage: https://next-cat.com
   repo: https://code-dev.online/root/next-cat-theme
   issues: https://code-dev.online/root/next-cat-theme/-/issues
   settingName: "next-cat-theme-setting"
