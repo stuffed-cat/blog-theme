@@ -27,6 +27,9 @@ Next Caat Theme for Halo 2.0 主题支持以下 Halo 插件：
 - highlight.js 代码高亮：<https://halo.run/store/apps/app-sqpgf>
 - lightgallery.js 灯箱：<https://halo.run/store/apps/app-OoggD>
 
+同时你可以使用 [邮件模板管理](https://www.halo.run/store/apps/app-rnPqE)插件来管理邮件模板。
+Next-cat.com使用的邮件模板 [https://next-cat.com/archives/ben-blogde-you-jian-mo-ban](https://next-cat.com/archives/ben-blogde-you-jian-mo-ban)
+
 ## 代码块美化功能
 
 本主题内置了代码块美化功能，提供美观的代码展示效果：
