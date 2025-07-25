@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>动画测试 - 移动设备优化</title>
+    <link rel="stylesheet" href="templates/assets/dist/style.css" />
+    <style>
+      body {
+        padding: 20px;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+      .test-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .test-item {
+        margin: 20px 0;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .demo-section {
+        border: 2px dashed #e2e8f0;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+      }
+      @media (max-width: 768px) {
+        .mobile-info {
+          background: #fef3cd;
+          border: 1px solid #f59e0b;
+          padding: 10px;
+          border-radius: 6px;
+          margin-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="test-container">
+      <h1 class="animate-page-load">动画效果测试页面</h1>
+
+      <div
+        class="mobile-info"
+        style="background: #fef3cd; border: 1px solid #f59e0b; padding: 10px; border-radius: 6px; margin-bottom: 20px"
+      >
+        📱 在移动设备上查看此页面以测试优化后的动画频率
+      </div>
+
+      <div class="test-item animate-card-appear">
+        <h2>卡片出现动画</h2>
+        <p>这个卡片使用了 animate-card-appear 类，在移动设备上应该有更合适的动画时长。</p>
+      </div>
+
+      <div class="test-item">
+        <h2>悬浮效果测试</h2>
+        <div class="demo-section hover-lift">
+          <p>悬浮时会有抬升效果（在移动设备上被禁用）</p>
+        </div>
+      </div>
+
+      <div class="test-item">
+        <h2>各种动画效果</h2>
+
+        <div
+          class="demo-section animate-float-particle"
+          style="height: 60px; background: linear-gradient(45deg, #3b82f6, #8b5cf6)"
+        >
+          <p style="color: white; text-align: center; line-height: 60px">粒子浮动动画</p>
+        </div>
+
+        <div class="demo-section animate-glow-pulse" style="border-color: #3b82f6">
+          <p>发光脉冲效果</p>
+        </div>
+
+        <div class="demo-section animate-breathe">
+          <p>呼吸动画效果</p>
+        </div>
+
+        <div class="demo-section animate-heartbeat" style="text-align: center">
+          <span style="font-size: 24px">❤️</span>
+          <p>心跳动画</p>
+        </div>
+
+        <div class="demo-section animate-swing">
+          <p>摇摆动画效果</p>
+        </div>
+      </div>
+
+      <div class="test-item">
+        <h2>性能优化信息</h2>
+        <ul>
+          <li>✅ 移动设备动画时长从 0.1s 调整到 0.25-0.4s</li>
+          <li>✅ 针对不同动画类型设置了合理的时长</li>
+          <li>✅ 超小屏幕设备进一步优化</li>
+          <li>✅ 禁用了移动设备上的悬浮效果</li>
+          <li>✅ 添加了硬件加速优化</li>
+          <li>✅ 支持用户减少动画偏好设置</li>
+        </ul>
+      </div>
+
+      <div class="test-item">
+        <h2>响应式设计说明</h2>
+        <div id="screen-info">
+          <p>当前屏幕宽度: <span id="width"></span>px</p>
+          <p>设备类型: <span id="device-type"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 显示当前屏幕信息
+      function updateScreenInfo() {
+        const width = window.innerWidth;
+        const widthElement = document.getElementById("width");
+        const deviceTypeElement = document.getElementById("device-type");
+
+        if (widthElement) widthElement.textContent = width;
+
+        if (deviceTypeElement) {
+          let deviceType = "桌面设备";
+          if (width <= 480) {
+            deviceType = "小型手机";
+          } else if (width <= 768) {
+            deviceType = "平板或大屏手机";
+          }
+          deviceTypeElement.textContent = deviceType;
+        }
+      }
+
+      updateScreenInfo();
+      window.addEventListener("resize", updateScreenInfo);
+
+      // 添加测试按钮来重新触发动画
+      const addTestButton = () => {
+        const button = document.createElement("button");
+        button.textContent = "重新播放动画";
+        button.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 20px;
+                background: #3b82f6;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                z-index: 1000;
+            `;
+
+        button.onclick = () => {
+          const animatedElements = document.querySelectorAll('[class*="animate-"]');
+          animatedElements.forEach((el) => {
+            el.style.animation = "none";
+            el.offsetHeight; // 触发重排
+            el.style.animation = null;
+          });
+        };
+
+        document.body.appendChild(button);
+      };
+
+      addTestButton();
+    </script>
+  </body>
+</html>

@@ -537,3 +537,44 @@
     border: 2px solid #fff;
   }
 }
+
+/* 滚动提示优化 */
+/* ==========================================*/
+
+#scroll-hint {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  transition: opacity 0.5s ease-out, transform 0.3s ease-out;
+}
+
+#scroll-hint:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+#scroll-hint:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+/* 移动设备上的滚动提示优化 */
+@media (max-width: 768px) {
+  #scroll-hint {
+    bottom: 1rem !important; // 移动设备上位置稍微上移
+  }
+  
+  #scroll-hint:hover {
+    transform: translateX(-50%) scale(1.02); // 移动设备上较小的缩放
+  }
+}
+
+@media (max-width: 480px) {
+  #scroll-hint {
+    bottom: 0.5rem !important;
+  }
+  
+  #scroll-hint .text-sm {
+    font-size: 0.75rem; // 小屏幕上稍小的文字
+  }
+}

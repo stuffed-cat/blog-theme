@@ -36,6 +36,96 @@ setTimeout(() => {
   Alpine.start();
 }, 0);
 
+function initScrollHintHide() {
+  const scrollHint = document.getElementById("scroll-hint");
+
+  if (scrollHint) {
+    let isScrollHintVisible = true;
+    let scrollTimer: number | null = null;
+
+    function hideScrollHint() {
+      if (isScrollHintVisible && scrollHint) {
+        scrollHint.style.opacity = "0";
+        scrollHint.style.pointerEvents = "none";
+        isScrollHintVisible = false;
+
+        // 完全隐藏元素以提升性能
+        setTimeout(() => {
+          if (!isScrollHintVisible && scrollHint) {
+            scrollHint.style.display = "none";
+          }
+        }, 500);
+      }
+    }
+
+    function handleScrollHint() {
+      // 清除之前的定时器
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+      }
+
+      // 如果滚动超过100px，隐藏提示
+      if (window.scrollY > 100) {
+        hideScrollHint();
+        // 移除滚动监听器以提升性能
+        window.removeEventListener("scroll", handleScrollHint);
+      }
+    }
+
+    // 监听滚动事件
+    window.addEventListener("scroll", handleScrollHint, { passive: true });
+
+    // 通过点击提示来隐藏并滚动
+    scrollHint.addEventListener("click", function () {
+      hideScrollHint();
+      // 平滑滚动到下一个部分
+      window.scrollBy({
+        top: window.innerHeight * 0.8,
+        behavior: "smooth",
+      });
+    });
+
+    // 一定时间后自动隐藏（防止用户长时间不滚动）
+    scrollTimer = window.setTimeout(() => {
+      if (isScrollHintVisible && window.scrollY === 0) {
+        hideScrollHint();
+      }
+    }, 10000); // 10秒后自动隐藏
+  }
+}
+
+// 滚动到顶部按钮功能
+document.addEventListener("DOMContentLoaded", () => {
+  // 初始化滚动提示隐藏功能
+  initScrollHintHide();
+
+  const scrollToTopButton = document.getElementById("btn-scroll-to-top");
+
+  if (!scrollToTopButton) {
+    return;
+  }
+
+  scrollToTopButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("scroll", _handleScroll);
+
+  function _handleScroll() {
+    if (!scrollToTopButton) {
+      return;
+    }
+
+    const isDown = window.scrollY > 300;
+
+    if (isDown) {
+      scrollToTopButton.style.opacity = "1";
+    } else {
+      scrollToTopButton.style.opacity = "0";
+    }
+  }
+});
+
 const onScroll = () => {
   const headerMenu = document.getElementById("header-menu");
   if (window.scrollY > 0) {
@@ -113,34 +203,6 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", fun
   }
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const scrollToTopButton = document.getElementById("btn-scroll-to-top");
-
-  if (!scrollToTopButton) {
-    return;
-  }
-
-  scrollToTopButton.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  window.addEventListener("scroll", _handleScroll);
-
-  function _handleScroll() {
-    if (!scrollToTopButton) {
-      return;
-    }
-
-    const isDown = window.scrollY > 300;
-
-    if (isDown) {
-      scrollToTopButton.style.opacity = "1";
-    } else {
-      scrollToTopButton.style.opacity = "0";
-    }
-  }
-});
-
 // 添加全局函数供模板调用
 window.initCodeBlockEnhancer = function () {
   if (window.codeBlockEnhancer) {
@@ -160,3 +222,5 @@ const main = {
 (window as any).main = main;
 
 export default main;
+
+initScrollHintHide();
