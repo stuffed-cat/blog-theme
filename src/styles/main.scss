@@ -252,6 +252,18 @@ html {
   }
 }
 
+.ml-1 {
+  margin-left: auto;
+  margin-right: 0%;
+  top: 0rem;
+}
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+  width: 95%;
+}
+
 .moment-content {
   .tag {
     &::before {
